@@ -4,7 +4,7 @@ Read this file before doing any work in this repo. Then read `spec.md` for what 
 
 ## What this site is
 
-The personal website of **Pulkit Sidhu**, Sr. Director of Software Engineering at Capital One (Global Payment Network Tech, Payments Tokenization), with 20+ years at Stripe, Broadridge and New York Life.
+The personal website of **Pulkit Sidhu**, Sr. Director of Software Engineering at Capital One (Digital Payments Tech, Payments Tokenization), with 20+ years at Stripe, Broadridge and New York Life.
 
 The site has one job: show that Pulkit is an **executive engineering leader who is still hands-on**. Every design and content choice should serve both halves at once:
 

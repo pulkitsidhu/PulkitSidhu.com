@@ -23,11 +23,11 @@ These are the only facts the site may state. Adding a new fact requires Pulkit's
 | Fact | Value |
 |---|---|
 | Name | Pulkit Sidhu (never the nickname; see D4) |
-| Current role | Sr. Director, Software Engineering, Capital One, Global Payment Network (GPN) Tech |
+| Current role | Sr. Director, Software Engineering, Capital One, Digital Payments Tech |
 | Current focus | Modernizing Payments Tokenization; AI-led delivery and shaping what an AI-native engineering organization looks like |
-| Previous Capital One role | Sr. Director, Technical Program Management, Finance Tech: Finance platform modernization, Discover-to-Capital One application conversion, Brex integration, AI-led delivery with $10M+ efficiency gains |
+| Previous Capital One role | Finance Tech: Finance platform modernization, Discover-to-Capital One application conversion, Brex integration, AI-led delivery with $10M+ efficiency gains |
 | Payments scope | Authorization, tokenization, digital wallets, partner integrations |
-| Scale | Systems processing 3B+ transactions a day; largest org ~400 people with 7 senior-director direct reports (hero copy: "built organizations of 400+ engineers", approved by Pulkit 2026-12-13) |
+| Scale | Systems processing 3B+ transactions a day; built organizations of 400+ engineers, with 7 senior-director direct reports |
 | Experience | 20+ years |
 | Stripe | Led modernization of the payments API through 2022; led the launch of Link |
 | Broadridge | Shipped the global proxy notification platform, now 300M+ active users |
@@ -248,6 +248,7 @@ The site ships section by section, in this order:
 | D19 | Move to Astro for v1.0 | Accepted |
 | D20 | Headshot replaces the hero code panel, framed as an API response (B1) | Accepted |
 | D21 | Photo overlays: detokenize (B2), inspector (B3), curl headers (B4) | Rejected |
+| D22 | Position Pulkit as a software engineering leader; never describe any role as program management | Accepted |
 
 ## 9. Open items before launch
 
