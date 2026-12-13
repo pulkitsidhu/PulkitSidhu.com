@@ -113,7 +113,7 @@ Architecture decision records as expandable cards: ID, title, `accepted` status,
 - ADR-002 Treat AI as a delivery model, not a tool rollout
 - ADR-003 Version the API instead of breaking it
 
-Marked **draft copy** until Pulkit rewrites them. General patterns only.
+Approved by Pulkit as his own on 2026-12-13, so the `draft copy` badge is removed. General patterns only.
 
 ### 4.7 Writing, `GET /v1/writing`
 - List of posts: title, date, read time. Newest first. Show the latest 3 on the home page, with a link to all posts.
@@ -257,7 +257,8 @@ The site ships section by section, in this order:
 - [ ] Real email address
 - [ ] `resume.pdf`
 - [ ] 6 street photos for the contact sheet
-- [ ] Rewrite Decisions and Working with me in Pulkit's own words, then remove the `draft copy` badges
+- [x] Decisions approved by Pulkit (2026-12-13), badge removed
+- [ ] Rewrite Working with me in Pulkit's own words, then remove its `draft copy` badge
 - [ ] Replace the 3 sample posts with real posts, or hide the list until the first post
 - [ ] Choose a newsletter provider (Buttondown or Kit)
 - [ ] Original high-resolution stage photo for a sharper `og.jpg`
