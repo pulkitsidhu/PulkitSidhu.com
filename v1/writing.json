@@ -1,5 +1,14 @@
 {
   "object": "list",
-  "data": [],
+  "data": [
+    {
+      "id": "ach_wires_real_time_payments",
+      "title": "ACH and wires were built for a world that closed at 5pm. Real-time payments weren't.",
+      "date": "2026-12-09",
+      "url": "https://pulkitsidhu.com/writing/ach-wires-real-time-payments/",
+      "linkedin_url": "https://www.linkedin.com/posts/pulkitsidhu_payments-realtimepayments-cloudnative-share-7534270115471818752-4Vxx/",
+      "read_minutes": 1
+    }
+  ],
   "has_more": false
 }
