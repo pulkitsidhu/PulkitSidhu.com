@@ -27,6 +27,7 @@ These are the only facts the site may state. Adding a new fact requires Pulkit's
 | Current focus | Modernizing Payments Tokenization; AI-led delivery and shaping what an AI-native engineering organization looks like |
 | Previous Capital One role | Finance Tech: Finance platform modernization, Discover-to-Capital One application conversion, Brex integration, AI-led delivery with $10M+ efficiency gains |
 | Payments scope | Authorization, tokenization, digital wallets, partner integrations |
+| Systems | High-throughput, sub-millisecond-latency, distributed global systems (approved by Pulkit 2026-12-13) |
 | Scale | Systems processing 3B+ transactions a day; built organizations of 400+ engineers, with 7 senior-director direct reports |
 | Experience | 20+ years |
 | Stripe | Led modernization of the payments API through 2022; led the launch of Link |
@@ -92,7 +93,7 @@ Highlights the section in view.
 - Token line: `tok_` + 24 random hex characters.
 - Name scrambles from random hex into "Pulkit Sidhu" over about 1.1s.
 - Lede: "I lead engineering for digital payments: authorization, tokenization and wallets, on systems that move billions of transactions a day."
-- Supporting line: role, Capital One, 20+ years, prior companies.
+- Supporting line (Pulkit's words): "Engineering leader, modernizing Payments Tokenization on high throughput and sub-millisecond latency on distributed global systems. Over 20+ years at Stripe, Broadridge and New York Life, I've moved mainframes to cloud-native and built 400+ engineer organizations. Now: AI-led delivery and building the AI-native engineering org."
 - **Terminal block** (above the buttons, click to copy):
   ```
   # every endpoint on this page is live. try one.
@@ -136,7 +137,7 @@ Attribute list: email, LinkedIn, GitHub, résumé. The code panel shows a joke `
 Semantic versions, date and one-line description. Newest first.
 
 ### 4.12 Footer
-`© {year} Pulkit Sidhu. Hand-built in VS Code.` and `deploy <short commit hash> on main`, linked to the commit on GitHub. The hash is injected at build time.
+`© {year}. Hand-built by Pulkit Sidhu` and `deploy <short commit hash> on main`, linked to the commit on GitHub. The hash is injected at build time.
 
 ### 4.13 ⌘K command menu
 Opens with ⌘K / Ctrl+K or the Search button. Filter by typing, arrow keys to move, Enter to run, Esc to close.
