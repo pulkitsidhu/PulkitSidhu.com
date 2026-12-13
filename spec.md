@@ -23,15 +23,17 @@ These are the only facts the site may state. Adding a new fact requires Pulkit's
 | Fact | Value |
 |---|---|
 | Name | Pulkit Sidhu (never the nickname; see D4) |
-| Current role | Sr. Director, Software Engineering, Capital One, Global Payment Network (GPN) Tech |
-| Current focus | Modernizing Payments Tokenization |
-| Previous Capital One role | Sr. Director, Technical Program Management, Finance Tech: FinEx ERP modernization, Discover-to-Capital One application conversion, Brex integration, AI-led delivery with $10M+ efficiency gains |
+| Current role | Sr. Director, Software Engineering, Capital One, Digital Payments Tech |
+| Current focus | Modernizing Payments Tokenization; AI-led delivery and shaping what an AI-native engineering organization looks like |
+| Previous Capital One role | Finance Tech: Finance platform modernization, Discover-to-Capital One application conversion, Brex integration, AI-led delivery with $10M+ efficiency gains |
 | Payments scope | Authorization, tokenization, digital wallets, partner integrations |
-| Scale | Systems processing 3B+ transactions a day; largest org ~400 people with 7 senior-director direct reports |
+| Systems | High-throughput, sub-millisecond-latency, distributed global systems (approved by Pulkit 2026-12-13) |
+| Scale | Systems processing 3B+ transactions a day; built organizations of 400+ engineers, with 7 senior-director direct reports |
 | Experience | 20+ years |
 | Stripe | Led modernization of the payments API through 2022; led the launch of Link |
 | Broadridge | Shipped the global proxy notification platform, now 300M+ active users |
-| TIAA, New York Life | Financial services and insurance engineering; mainframe to cloud-native, event-driven architecture |
+| New York Life | Financial services and insurance engineering; mainframe to cloud-native, event-driven architecture |
+| Early career (tech startup to Fortune 50) | As a hands-on engineer, built SaaS platforms across education, healthcare and government. Led Microsoft's $32M K-12 CRM program from zero to 8M users in 18 months, founded a medical analytics startup that hit 500K users in six months, and architected MetLife's open API platform: 2,000+ APIs, 13M+ users. Approved by Pulkit 2026-12-13 |
 | Startup | Co-founded a stealth GenAI startup: enterprise data to AI via semantic search; deployed at Google, Coupang, Outer Labs |
 | Education | MS Computer Science, Hofstra University |
 | Location | New York |
@@ -90,8 +92,8 @@ Highlights the section in view.
 ### 4.4 Profile (hero), `GET /v1/profile`
 - Token line: `tok_` + 24 random hex characters.
 - Name scrambles from random hex into "Pulkit Sidhu" over about 1.1s.
-- Lede: "I lead engineering for payments: authorization, tokenization and wallets, on systems that move billions of transactions a day."
-- Supporting line: role, Capital One, 20+ years, prior companies.
+- Lede: "I lead engineering for digital payments: authorization, tokenization and wallets, on systems that move billions of transactions a day."
+- Supporting line (Pulkit's words): "Engineering leader, modernizing Payments Tokenization on high throughput and sub-millisecond latency on distributed global systems. Over 20+ years at Stripe, Broadridge and New York Life, I've moved mainframes to cloud-native and built 400+ engineer organizations. Now: AI-led delivery and building the AI-native engineering org."
 - **Terminal block** (above the buttons, click to copy):
   ```
   # every endpoint on this page is live. try one.
@@ -103,7 +105,7 @@ Highlights the section in view.
 - Right: headshot in a response panel (navy, 10px radius). Header: `GET /v1/profile/photo.jpg` and a green `200 OK` badge. Footer: `content-type: image/jpeg` · `subject: "Pulkit Sidhu"` · `location: "New York"`. The image is served for real at `/v1/profile/photo.jpg` (760 × 817). Alt text: "Pulkit Sidhu".
 
 ### 4.5 Experience, `GET /v1/experience`
-Docs-style attribute list: `capital_one` (marked `current`), `stealth_genai_startup`, `stripe`, `broadridge`, `tiaa, new_york_life`. Code panel with an abbreviated list response.
+Docs-style attribute list: `capital_one` (marked `current`), `stealth_genai_startup`, `stripe`, `broadridge`, `new_york_life`, `tech_startup_to_fortune_50`. Code panel with an abbreviated list response.
 
 ### 4.6 Decisions, `GET /v1/decisions`
 Architecture decision records as expandable cards: ID, title, `accepted` status, then Context, Options (rejected ones struck through), Decision, Cost. The first one is open by default.
@@ -135,7 +137,7 @@ Attribute list: email, LinkedIn, GitHub, résumé. The code panel shows a joke `
 Semantic versions, date and one-line description. Newest first.
 
 ### 4.12 Footer
-`© {year} Pulkit Sidhu. Hand-built in VS Code.` and `deploy <short commit hash> on main`, linked to the commit on GitHub. The hash is injected at build time.
+`© 2027. Hand-built by Pulkit Sidhu` (fixed year, set by Pulkit) and `deploy <short commit hash> on main`, linked to the commit on GitHub. The hash is injected at build time.
 
 ### 4.13 ⌘K command menu
 Opens with ⌘K / Ctrl+K or the Search button. Filter by typing, arrow keys to move, Enter to run, Esc to close.
@@ -247,6 +249,7 @@ The site ships section by section, in this order:
 | D19 | Move to Astro for v1.0 | Accepted |
 | D20 | Headshot replaces the hero code panel, framed as an API response (B1) | Accepted |
 | D21 | Photo overlays: detokenize (B2), inspector (B3), curl headers (B4) | Rejected |
+| D22 | Position Pulkit as a software engineering leader; never describe any role as program management | Accepted |
 
 ## 9. Open items before launch
 

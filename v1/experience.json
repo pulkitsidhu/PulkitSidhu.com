@@ -5,13 +5,12 @@
       "id": "capital_one",
       "current": true,
       "title": "Sr. Director, Software Engineering",
-      "team": "Global Payment Network (GPN) Tech",
+      "team": "Digital Payments Tech",
       "focus": "Modernizing Payments Tokenization",
       "previous_role": {
-        "title": "Sr. Director, Technical Program Management",
         "team": "Finance Tech",
         "highlights": [
-          "FinEx ERP modernization",
+          "Finance platform modernization",
           "Discover-to-Capital One application conversion",
           "Brex integration",
           "AI-led delivery with $10M+ efficiency gains"
@@ -44,8 +43,17 @@
       "active_users": "300M+"
     },
     {
-      "id": "tiaa_new_york_life",
+      "id": "new_york_life",
       "summary": "Financial services and insurance engineering; mainframe to cloud-native, event-driven architecture"
+    },
+    {
+      "id": "tech_startup_to_fortune_50",
+      "summary": "Hands-on engineer: built SaaS platforms across education, healthcare and government",
+      "highlights": [
+        "Led Microsoft's $32M K-12 CRM program from zero to 8M users in 18 months",
+        "Founded a medical analytics startup that hit 500K users in six months",
+        "Architected MetLife's open API platform: 2,000+ APIs, 13M+ users"
+      ]
     }
   ],
   "has_more": false

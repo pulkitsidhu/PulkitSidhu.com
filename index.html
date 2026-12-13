@@ -318,8 +318,8 @@ a.btn{text-decoration:none}
       <div>
         <p class="tok" aria-hidden="true"><b>tok_</b><span id="tok"></span></p>
         <h1 class="name" id="name">Pulkit Sidhu</h1>
-        <p class="lede">I lead engineering for payments: authorization, tokenization and wallets, on systems that move billions of transactions a day.</p>
-        <p class="muted">Sr. Director of Software Engineering at Capital One, modernizing Payments Tokenization for the Global Payment Network. 20+ years across Stripe, Broadridge, TIAA and New York Life.</p>
+        <p class="lede">I lead engineering for digital payments: authorization, tokenization and wallets, on systems that move billions of transactions a day.</p>
+        <p class="muted">Engineering leader, modernizing Payments Tokenization on high throughput and sub-millisecond latency on distributed global systems. Over 20+ years at Stripe, Broadridge and New York Life, I've moved mainframes to cloud-native and built 400+ engineer organizations. Now: AI-led delivery and building the AI-native engineering org.</p>
         <button class="term" type="button" id="term" aria-label="Copy: curl pulkitsidhu.com/v1/profile.json">
           <span class="c"># every endpoint on this page is live. try one.</span>
           <span><span class="ps">~ $</span> curl pulkitsidhu.com/v1/profile.json<span class="cur" aria-hidden="true"></span></span>
@@ -346,15 +346,17 @@ a.btn{text-decoration:none}
         <p>Returns a list of roles, most recent first. I started as a hands-on engineer, and the through-line since has been large payments and finance platforms that had to be rebuilt without stopping.</p>
         <ul class="attrs">
           <li><span class="k">capital_one</span><span class="t">object</span><span class="now">current</span>
-            <p>Sr. Director, Software Engineering in Global Payment Network Tech, leading the modernization of Payments Tokenization. Previously led technical program management for Finance Tech: FinEx ERP modernization, the Discover-to-Capital One conversion, the Brex integration, and AI-led delivery worth $10M+ in efficiency gains.</p></li>
+            <p>Sr. Director of Software Engineering in Digital Payments Tech, leading the modernization of Payments Tokenization. Previously led Finance platform modernization, the Discover-to-Capital One application conversion, and the Brex integration, and drove AI-led delivery that produced $10M+ in efficiency gains.</p></li>
           <li><span class="k">stealth_genai_startup</span><span class="t">object</span>
             <p>Co-founder. Built a platform connecting enterprise data to AI through semantic search, deployed at Google, Coupang and Outer Labs.</p></li>
           <li><span class="k">stripe</span><span class="t">object</span>
             <p>Led the modernization of Stripe's payments API through 2022 and the launch of Link, Stripe's consumer checkout app.</p></li>
           <li><span class="k">broadridge</span><span class="t">object</span>
             <p>Shipped the global proxy notification platform, now serving 300M+ active users.</p></li>
-          <li><span class="k">tiaa, new_york_life</span><span class="t">object</span>
+          <li><span class="k">new_york_life</span><span class="t">object</span>
             <p>Engineering across financial services and insurance, including moving legacy mainframe systems to cloud-native, event-driven architecture.</p></li>
+          <li><span class="k">tech_startup_to_fortune_50</span><span class="t">object</span>
+            <p>As a hands-on engineer, built SaaS platforms across education, healthcare and government. Led Microsoft's $32M K-12 CRM program from zero to 8M users in 18 months, founded a medical analytics startup that hit 500K users in six months, and architected MetLife's open API platform: 2,000+ APIs, 13M+ users.</p></li>
         </ul>
       </div>
       <div class="code" aria-label="Experience endpoint">
@@ -375,7 +377,7 @@ a.btn{text-decoration:none}
       <span class="k1">"shipped"</span>: [<span class="s1">"payments_api"</span>, <span class="s1">"link"</span>],
       <span class="k1">"until"</span>: <span class="n1">2022</span>
     },
-    <span class="c1">// 3 more</span>
+    <span class="c1">// 4 more</span>
   ],
   <span class="k1">"has_more"</span>: <span class="n1">false</span>
 }</pre>
@@ -390,6 +392,7 @@ a.btn{text-decoration:none}
         <h2 id="cl-h">Changelog</h2>
         <p>This site is a product, so it ships like one.</p>
         <ol class="log" reversed>
+          <li><span class="h">v0.7.1</span><span class="d">2026-12-13</span><span class="m">Rewrote the hero introduction and the Capital One and New York Life entries, and added early-career experience.</span></li>
           <li><span class="h">v0.7.0</span><span class="d">2026-12-13</span><span class="m">Phase 1 launch: Profile and Experience are live on pulkitsidhu.com.</span></li>
           <li><span class="h">v0.6.1</span><span class="d">2026-12-13</span><span class="m">Replaced the profile code panel with a headshot, served as a real API response.</span></li>
           <li><span class="h">v0.6.0</span><span class="d">2026-12-12</span><span class="m">Replaced the status label with a live estimate of transactions since you arrived.</span></li>
@@ -403,7 +406,7 @@ a.btn{text-decoration:none}
     </section>
 
     <footer>
-      <span>© <span id="yr">2026</span> Pulkit Sidhu. Hand-built in VS Code.</span>
+      <span>© 2027. Hand-built by Pulkit Sidhu</span>
       <span>deploy <a href="https://github.com/pulkitsidhu/PulkitSidhu.com/commits/main" id="sha">latest</a> on main</span>
     </footer>
   </main>
@@ -587,7 +590,6 @@ term.addEventListener('click',async()=>{
   setTimeout(()=>termR.textContent='{ "status": 200, "hint": "click to copy" }',2200);
 });
 
-document.getElementById('yr').textContent=new Date().getFullYear();
 
 // ---------- Footer: real deploy hash from GitHub (stand-in until the Astro build injects it) ----------
 fetch('https://api.github.com/repos/pulkitsidhu/PulkitSidhu.com/commits/main')
