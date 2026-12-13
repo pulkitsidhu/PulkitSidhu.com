@@ -1,0 +1,261 @@
+# spec.md — pulkitsidhu.com
+
+Version: v0.6 prototype → v1.0 launch
+Owner: Pulkit Sidhu
+Status: prototype approved, moving into GitHub and VS Code
+
+---
+
+## 1. Goal
+
+A personal site that positions Pulkit Sidhu as an **executive engineering leader who is still hands-on**. It should make a recruiter or CTO think "senior leader", and make an engineer think "this person builds".
+
+Success looks like:
+- A recruiter understands role, scale and how to connect within 10 seconds.
+- A hiring executive finds evidence of judgment (Decisions) and leadership style (Working with me).
+- An engineer can `curl` the site and get real data back.
+- Every new post appears on the site, on LinkedIn and in subscribers' inboxes from a single write.
+
+## 2. Approved facts
+
+These are the only facts the site may state. Adding a new fact requires Pulkit's approval.
+
+| Fact | Value |
+|---|---|
+| Name | Pulkit Sidhu (never the nickname; see D4) |
+| Current role | Sr. Director, Software Engineering, Capital One, Global Payment Network (GPN) Tech |
+| Current focus | Modernizing Payments Tokenization |
+| Previous Capital One role | Sr. Director, Technical Program Management, Finance Tech: FinEx ERP modernization, Discover-to-Capital One application conversion, Brex integration, AI-led delivery with $10M+ efficiency gains |
+| Payments scope | Authorization, tokenization, digital wallets, partner integrations |
+| Scale | Systems processing 3B+ transactions a day; largest org ~400 people with 7 senior-director direct reports |
+| Experience | 20+ years |
+| Stripe | Led modernization of the payments API through 2022; led the launch of Link |
+| Broadridge | Shipped the global proxy notification platform, now 300M+ active users |
+| TIAA, New York Life | Financial services and insurance engineering; mainframe to cloud-native, event-driven architecture |
+| Startup | Co-founded a stealth GenAI startup: enterprise data to AI via semantic search; deployed at Google, Coupang, Outer Labs |
+| Education | MS Computer Science, Hofstra University |
+| Location | New York |
+| Outside work | Street photography, dilruba, Sikh Kirtan and Katha YouTube channel; side projects SikhTunes, Nihang Singh Armory, VIRSA |
+
+## 3. Design system
+
+### Concept
+The site is an **API reference** (Stripe-docs style). Each section is an endpoint with prose on the left and a request/response code panel on the right.
+
+### Color tokens
+| Token | Hex | Use |
+|---|---|---|
+| `--paper` | `#F5F7FA` | Page background |
+| `--panel` | `#EDF0F3` | Hover and selected fills |
+| `--ink` | `#13203A` | Text, primary buttons |
+| `--slate` | `#5A6478` | Secondary text |
+| `--rule` | `#D5DCE6` | Borders |
+| `--kesri` | `#D9952B` | Accent: focus rings, link underlines, prompt |
+| `--kesri-ink` | `#9A6413` | Accent text on light backgrounds |
+| `--code-bg` | `#13203A` | Code panels, terminal |
+| `--get` | `#1F7A5A` | GET verb |
+| LinkedIn | `#0A66C2` | LinkedIn button only |
+
+### Typography
+- **Schibsted Grotesk** for all prose and headings. Hero name: weight 900, tight letter-spacing.
+- **JetBrains Mono** only for things that really are code: routes, JSON, tokens, the terminal, the counter.
+
+### Shape
+- Buttons and the floating button: small radius (6–7px), **not pill-shaped**.
+- Code panels: 10px radius.
+
+### Motion
+Only two animated moments: the hero name scramble and the counter. Both respect `prefers-reduced-motion` (the scramble is skipped; the counter updates once a second).
+
+## 4. Page structure
+
+### 4.1 Top bar (sticky)
+- Left: "Pulkit Sidhu" + `api v1` tag.
+- Right: **transaction counter**, **Search ⌘K** button, **Ask Pulkit** button.
+- No LinkedIn button here.
+- Mobile (≤820px): hide the `api v1` tag and the Ask Pulkit button (the floating button covers it). The counter shows `N txns`, then `N.NM txns` past a million.
+
+### 4.2 Transaction counter
+- Text: `● 105,437 transactions since you arrived [est.]`
+- Rate: 3,000,000,000 ÷ 86,400 ≈ **34,722 per second**, starting from 0 on page load.
+- Hover note: "Estimated from 3B+ transactions a day across payment systems I've led. Not live data."
+- Tabular numbers so the width doesn't jitter. The green dot pulses (static with reduced motion).
+- CSS class is `txc`. **Don't rename it to `tx`**: that collides with the README text column (bug fixed in v0.6).
+
+### 4.3 Sidebar (desktop only)
+Reference: Profile, Experience, Decisions, Writing, Working with me, Outside work, Contact (POST).
+Meta: Changelog, llms.txt.
+Highlights the section in view.
+
+### 4.4 Profile (hero), `GET /v1/profile`
+- Token line: `tok_` + 24 random hex characters.
+- Name scrambles from random hex into "Pulkit Sidhu" over about 1.1s.
+- Lede: "I lead engineering for payments: authorization, tokenization and wallets, on systems that move billions of transactions a day."
+- Supporting line: role, Capital One, 20+ years, prior companies.
+- **Terminal block** (above the buttons, click to copy):
+  ```
+  # every endpoint on this page is live. try one.
+  ~ $ curl pulkitsidhu.com/v1/profile.json▍
+  { "status": 200, "hint": "click to copy" }
+  ```
+  On copy: `{ "status": 200, "copied": true }`. If the clipboard is blocked: `{ "status": 403, "error": "clipboard blocked, select and copy instead" }`.
+- Buttons: **Connect on LinkedIn** (blue), **Subscribe to the newsletter** (scrolls to the signup and focuses it), **Résumé**.
+- Right: headshot in a response panel (navy, 10px radius). Header: `GET /v1/profile/photo.jpg` and a green `200 OK` badge. Footer: `content-type: image/jpeg` · `subject: "Pulkit Sidhu"` · `location: "New York"`. The image is served for real at `/v1/profile/photo.jpg` (760 × 817). Alt text: "Pulkit Sidhu".
+
+### 4.5 Experience, `GET /v1/experience`
+Docs-style attribute list: `capital_one` (marked `current`), `stealth_genai_startup`, `stripe`, `broadridge`, `tiaa, new_york_life`. Code panel with an abbreviated list response.
+
+### 4.6 Decisions, `GET /v1/decisions`
+Architecture decision records as expandable cards: ID, title, `accepted` status, then Context, Options (rejected ones struck through), Decision, Cost. The first one is open by default.
+- ADR-001 Migrate the mainframe in slices, not in one cutover
+- ADR-002 Treat AI as a delivery model, not a tool rollout
+- ADR-003 Version the API instead of breaking it
+
+Marked **draft copy** until Pulkit rewrites them. General patterns only.
+
+### 4.7 Writing, `GET /v1/writing`
+- List of posts: title, date, read time. Newest first. Show the latest 3 on the home page, with a link to all posts.
+- Each post has its own page at `/writing/<slug>/`.
+- **Newsletter box** under the list: "Get new posts by email", email field + Subscribe. Validation: empty → "Enter your email address."; malformed → "That email doesn't look right. Check it and try again."; success → "Subscribed. Check your inbox to confirm." Includes "Prefer LinkedIn? Follow me there".
+- See §6 for publishing.
+
+### 4.8 Working with me, `GET /README.md`
+Full-width file view: `README.md` tab, repo path `pulkitsidhu/working-with-pulkit`, line numbers, Markdown-style `#` and `##` markers. Sections: intro, How I make decisions, 1:1s, What I expect from senior leaders, Escalating to me. Marked **draft copy** until Pulkit rewrites it.
+
+### 4.9 Outside work, `GET /v1/outside_work`
+- Intro: New York, wife, two sons, camera, dilruba, Kirtan channel.
+- **Contact sheet**: 6 street photos on a dark film strip with orange frame numbers and "STREET NYC". Clicking a photo opens it full size; clicking again closes it.
+- "Things I build on weekends" cards: SikhTunes, Nihang Singh Armory, VIRSA.
+- No photos of family.
+
+### 4.10 Contact, `POST /v1/contact`
+Attribute list: email, LinkedIn, GitHub, résumé. The code panel shows a joke `202 accepted` response, with the comment "the one fake endpoint. Email me instead."
+
+### 4.11 Changelog, `GET /CHANGELOG`
+Semantic versions, date and one-line description. Newest first.
+
+### 4.12 Footer
+`© {year} Pulkit Sidhu. Hand-built in VS Code.` and `deploy <short commit hash> on main`, linked to the commit on GitHub. The hash is injected at build time.
+
+### 4.13 ⌘K command menu
+Opens with ⌘K / Ctrl+K or the Search button. Filter by typing, arrow keys to move, Enter to run, Esc to close.
+Commands: jump to each section; Ask Pulkit a question; Open LinkedIn profile; Subscribe to the newsletter; Email Pulkit; Download résumé; Copy profile API request; View this site on GitHub.
+
+### 4.14 Ask Pulkit
+- Opened from the top-bar button, the **floating square button at bottom left**, and ⌘K.
+- Answers come **only** from site content, and every answer links to its source sections.
+- Suggested questions: migrations, AI in engineering, what he's like to work for, Stripe.
+- Empty question → "Type a question first." No match → an honest "nothing on this site answers that yet" with a suggestion to email.
+- **v1 (launch):** in-browser retrieval over a build-time search index (`/v1/search-index.json`).
+- **v2 (later):** a serverless function sends the question plus the matching passages to the Claude API and returns a short answer with citations. GitHub Pages can't run server code, so this needs a small function host (Cloudflare Workers or Vercel). Requires an API key stored as a secret, rate limiting, and a "replies may be imperfect" note.
+
+## 5. Real API and machine-readable files
+
+| Path | Content |
+|---|---|
+| `/v1/profile.json` | Profile object, including links (LinkedIn, newsletter, photo) |
+| `/v1/profile/photo.jpg` | Headshot shown in the hero |
+| `/v1/experience.json` | List of roles |
+| `/v1/decisions.json` | ADR summaries |
+| `/v1/writing.json` | Published posts: id, title, date, url, linkedin_url, read_minutes |
+| `/v1/outside_work.json` | Outside-work object |
+| `/v1/search-index.json` | Passages for Ask Pulkit |
+| `/llms.txt` | Summary and links for AI agents |
+| `/rss.xml` | Feed of posts (drives the newsletter) |
+
+All are generated at build time from `src/data` and `src/content/posts`, the same sources the page uses.
+
+## 6. Publishing posts: write once, publish everywhere
+
+**Rule:** the repo is the source of truth. A post is written once, as Markdown, and the pipeline sends it to the site, LinkedIn and email.
+
+Why not read posts from LinkedIn: LinkedIn's API lets an app *publish* posts for you (self-serve "Share on LinkedIn" product, `w_member_social` permission). *Reading* your own posts back requires a restricted permission that LinkedIn gives only to approved partners, and scraping breaks LinkedIn's terms.
+
+### Post file
+`src/content/posts/2026-12-20-tokenization-migrations.md`
+
+```markdown
+---
+title: What tokenization taught me about migrating systems nobody can turn off
+date: 2026-12-20
+summary: One or two sentences for the list and the newsletter.
+status: published          # draft | published
+linkedin: true             # post to LinkedIn when published
+linkedin_text: |           # optional; the LinkedIn version (LinkedIn has no Markdown)
+  Short LinkedIn-native version with line breaks…
+linkedin_url:              # filled in automatically after posting. Never edit by hand.
+---
+
+Post body in Markdown.
+```
+
+### Flow
+1. Create branch `post/tokenization-migrations` and add the Markdown file.
+2. Open a PR. CI builds the site and runs tests. Optional: a preview deploy so you can read it on your phone.
+3. Merge to `main`. The **deploy** workflow builds and publishes. The post is on the site, in `/v1/writing.json` and in `/rss.xml`.
+4. The **linkedin** workflow runs after deploy. For each post with `status: published`, `linkedin: true` and an empty `linkedin_url`: it publishes to LinkedIn (the `linkedin_text` version, or the summary plus a link), then commits the returned post URL back into the file. Because the URL is then filled in, a post is never published twice.
+5. The newsletter service (Buttondown or Kit, still to be chosen) watches `/rss.xml` and emails subscribers automatically.
+
+### Secrets (GitHub → Settings → Secrets)
+`LINKEDIN_ACCESS_TOKEN`, `LINKEDIN_PERSON_URN`. LinkedIn tokens expire after about two months. A scheduled workflow opens a GitHub issue reminder a week before expiry.
+
+### Later
+The LinkedIn content system (multi-agent post generator) can end by opening a `post/…` pull request in this repo instead of posting directly. Pulkit reviews and merges, and the same pipeline publishes everywhere.
+
+## 7. Technical architecture
+
+- **Now (v0.6):** a single `index.html` plus static JSON, served by GitHub Pages.
+- **Launch (v1.0):** Astro static site. Same design, split into components, with data in `src/data` and posts in `src/content/posts`.
+- **Hosting:** GitHub Pages from GitHub Actions, custom domain `pulkitsidhu.com`, HTTPS enforced.
+- **DNS:** A records `@` → 185.199.108.153, .109.153, .110.153, .111.153; CNAME `www` → `pulkitsidhu.github.io`.
+- **Quality floor:** Lighthouse 95+ on all four scores; works without JavaScript except the interactive features; keyboard-accessible; visible focus; WCAG AA contrast; responsive from 360px; custom 404 page; `sitemap.xml` and `robots.txt`.
+
+### Rollout phases
+
+The site ships section by section, in this order:
+
+| Phase | Sections | Spec |
+|---|---|---|
+| 1 | Profile + Experience | §4.4, §4.5 |
+| 2 | Decisions + Writing | §4.6, §4.7 |
+| 3 | Working with me | §4.8 |
+| 4 | Outside work | §4.9 |
+| 5 | Contact + Meta (changelog + `llms.txt`) | §4.10, §4.11, §5 |
+
+## 8. Decisions log
+
+| # | Decision | Status |
+|---|---|---|
+| D1 | API-reference design (option A) | Accepted |
+| D2 | Transaction-log dark theme (B), system diagram (C) | Rejected |
+| D3 | Hero name "detokenizes" from a payment token | Accepted |
+| D4 | Professional name only; never the nickname (test.md S-02 searches for it with the pattern `j[a]y`) | Accepted |
+| D5 | Real JSON endpoints + llms.txt | Accepted |
+| D6 | Ask Pulkit, grounded only in site content with sources | Accepted |
+| D7 | Decision records (ADRs) | Accepted |
+| D8 | Working with me as a README | Accepted |
+| D9 | ⌘K menu, deploy hash in footer, changelog | Accepted |
+| D10 | Portrait in the hero | Rejected (reversed by D20) |
+| D11 | Stage photo as an on-page Speaking section | Rejected (used only as link-preview image) |
+| D12 | LinkedIn button in the top bar | Rejected (hero, Contact, ⌘K only) |
+| D13 | Floating Ask Pulkit button, bottom left, square corners | Accepted |
+| D14 | Terminal "every endpoint is live" line above the hero buttons | Accepted |
+| D15 | Live transaction counter, labeled as an estimate | Accepted |
+| D16 | Blameless postmortem section | Rejected |
+| D17 | Newsletter signup in Writing + hero button | Accepted (provider TBD) |
+| D18 | Posts written in the repo, pushed to LinkedIn (not read from LinkedIn) | Accepted |
+| D19 | Move to Astro for v1.0 | Accepted |
+| D20 | Headshot replaces the hero code panel, framed as an API response (B1) | Accepted |
+| D21 | Photo overlays: detokenize (B2), inspector (B3), curl headers (B4) | Rejected |
+
+## 9. Open items before launch
+
+- [x] LinkedIn profile URL: https://www.linkedin.com/in/pulkitsidhu/ (Phase 1 files updated; later-phase sections still say `your-handle` and get fixed as each phase ships)
+- [ ] Real email address
+- [ ] `resume.pdf`
+- [ ] 6 street photos for the contact sheet
+- [ ] Rewrite Decisions and Working with me in Pulkit's own words, then remove the `draft copy` badges
+- [ ] Replace the 3 sample posts with real posts, or hide the list until the first post
+- [ ] Choose a newsletter provider (Buttondown or Kit)
+- [ ] Original high-resolution stage photo for a sharper `og.jpg`
+- [ ] Links for SikhTunes and VIRSA cards

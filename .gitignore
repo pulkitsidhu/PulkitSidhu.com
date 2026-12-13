@@ -1,0 +1,8 @@
+# Old drafts. Kept on this computer only, never pushed (they use a name the site must not show).
+archive/
+
+# macOS folder files
+.DS_Store
+
+# Claude Code's local permission settings (personal, not part of the site)
+.claude/
