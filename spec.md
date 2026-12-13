@@ -118,7 +118,7 @@ Marked **draft copy** until Pulkit rewrites them. General patterns only.
 ### 4.7 Writing, `GET /v1/writing`
 - List of posts: title, date, read time. Newest first. Show the latest 3 on the home page, with a link to all posts.
 - Each post has its own page at `/writing/<slug>/`.
-- **Newsletter box** under the list: "Get new posts by email", email field + Subscribe. Validation: empty → "Enter your email address."; malformed → "That email doesn't look right. Check it and try again."; success → "Subscribed. Check your inbox to confirm." Includes "Prefer LinkedIn? Follow me there".
+- **Newsletter box** under the list: "Get new posts by email", email field + Subscribe. Validation: empty → "Enter your email address."; malformed → "That email doesn't look right. Check it and try again."; success → "You're subscribed. I'll email you when I publish."; server error → "Something went wrong. Try again in a minute, or follow me on LinkedIn." Signups go to a Formspree form (endpoint in the form's `action`, so it also works without JavaScript; hidden `_gotcha` field traps bots). Formspree only collects addresses; sending posts by email is a separate step for later Includes "Prefer LinkedIn? Follow me there".
 - See §6 for publishing.
 
 ### 4.8 Working with me, `GET /README.md`
@@ -244,7 +244,7 @@ The site ships section by section, in this order:
 | D14 | Terminal "every endpoint is live" line above the hero buttons | Accepted |
 | D15 | Live transaction counter, labeled as an estimate | Accepted |
 | D16 | Blameless postmortem section | Rejected |
-| D17 | Newsletter signup in Writing + hero button | Accepted (provider TBD) |
+| D17 | Newsletter signup in Writing + hero button | Accepted (Formspree collects signups; sending provider TBD) |
 | D18 | Posts written in the repo, pushed to LinkedIn (not read from LinkedIn) | Accepted |
 | D19 | Move to Astro for v1.0 | Accepted |
 | D20 | Headshot replaces the hero code panel, framed as an API response (B1) | Accepted |
