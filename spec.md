@@ -32,6 +32,7 @@ These are the only facts the site may state. Adding a new fact requires Pulkit's
 | Stripe | Led modernization of the payments API through 2022; led the launch of Link |
 | Broadridge | Shipped the global proxy notification platform, now 300M+ active users |
 | New York Life | Financial services and insurance engineering; mainframe to cloud-native, event-driven architecture |
+| Early career (tech startup to Fortune 50) | Hands-on engineer building SaaS platforms across education, healthcare and government tech. Led delivery of a $32M K-12 education CRM program for Microsoft (zero to 8M users in 18 months). Founded a medical analytics startup (data aggregation and research platform, 500K users in six months). Led architecture and design of MetLife's open API platform (2,000+ APIs exposed to global partners, 13M+ users, 6 engineering teams). Approved by Pulkit 2026-12-13 |
 | Startup | Co-founded a stealth GenAI startup: enterprise data to AI via semantic search; deployed at Google, Coupang, Outer Labs |
 | Education | MS Computer Science, Hofstra University |
 | Location | New York |
@@ -103,7 +104,7 @@ Highlights the section in view.
 - Right: headshot in a response panel (navy, 10px radius). Header: `GET /v1/profile/photo.jpg` and a green `200 OK` badge. Footer: `content-type: image/jpeg` · `subject: "Pulkit Sidhu"` · `location: "New York"`. The image is served for real at `/v1/profile/photo.jpg` (760 × 817). Alt text: "Pulkit Sidhu".
 
 ### 4.5 Experience, `GET /v1/experience`
-Docs-style attribute list: `capital_one` (marked `current`), `stealth_genai_startup`, `stripe`, `broadridge`, `new_york_life`. Code panel with an abbreviated list response.
+Docs-style attribute list: `capital_one` (marked `current`), `stealth_genai_startup`, `stripe`, `broadridge`, `new_york_life`, `tech_startup_to_fortune_50`. Code panel with an abbreviated list response.
 
 ### 4.6 Decisions, `GET /v1/decisions`
 Architecture decision records as expandable cards: ID, title, `accepted` status, then Context, Options (rejected ones struck through), Decision, Cost. The first one is open by default.

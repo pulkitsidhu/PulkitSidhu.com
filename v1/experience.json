@@ -46,6 +46,15 @@
     {
       "id": "new_york_life",
       "summary": "Financial services and insurance engineering; mainframe to cloud-native, event-driven architecture"
+    },
+    {
+      "id": "tech_startup_to_fortune_50",
+      "summary": "Hands-on engineer: built and scaled SaaS platforms across education, healthcare and government tech",
+      "highlights": [
+        "Led delivery of a $32M K-12 education CRM program for Microsoft: zero to 8M users in 18 months",
+        "Founded a medical analytics startup: data aggregation and research platform reached 500K users in six months",
+        "Led architecture and design of MetLife's open API platform: 2,000+ APIs exposed to global partners, 13M+ users, 6 engineering teams"
+      ]
     }
   ],
   "has_more": false
