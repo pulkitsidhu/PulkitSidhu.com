@@ -5,13 +5,13 @@
       "id": "capital_one",
       "current": true,
       "title": "Sr. Director, Software Engineering",
-      "team": "Global Payment Network (GPN) Tech",
+      "team": "Digital Payments Tech",
       "focus": "Modernizing Payments Tokenization",
       "previous_role": {
         "title": "Sr. Director, Technical Program Management",
         "team": "Finance Tech",
         "highlights": [
-          "FinEx ERP modernization",
+          "Finance platform modernization",
           "Discover-to-Capital One application conversion",
           "Brex integration",
           "AI-led delivery with $10M+ efficiency gains"
@@ -44,7 +44,7 @@
       "active_users": "300M+"
     },
     {
-      "id": "tiaa_new_york_life",
+      "id": "new_york_life",
       "summary": "Financial services and insurance engineering; mainframe to cloud-native, event-driven architecture"
     }
   ],
