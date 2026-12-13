@@ -1,0 +1,52 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "capital_one",
+      "current": true,
+      "title": "Sr. Director, Software Engineering",
+      "team": "Global Payment Network (GPN) Tech",
+      "focus": "Modernizing Payments Tokenization",
+      "previous_role": {
+        "title": "Sr. Director, Technical Program Management",
+        "team": "Finance Tech",
+        "highlights": [
+          "FinEx ERP modernization",
+          "Discover-to-Capital One application conversion",
+          "Brex integration",
+          "AI-led delivery with $10M+ efficiency gains"
+        ]
+      }
+    },
+    {
+      "id": "stealth_genai_startup",
+      "title": "Co-founder",
+      "summary": "Enterprise data to AI via semantic search",
+      "deployed_at": [
+        "Google",
+        "Coupang",
+        "Outer Labs"
+      ]
+    },
+    {
+      "id": "stripe",
+      "shipped": [
+        "payments_api_modernization",
+        "link"
+      ],
+      "until": 2022
+    },
+    {
+      "id": "broadridge",
+      "shipped": [
+        "global_proxy_notification_platform"
+      ],
+      "active_users": "300M+"
+    },
+    {
+      "id": "tiaa_new_york_life",
+      "summary": "Financial services and insurance engineering; mainframe to cloud-native, event-driven architecture"
+    }
+  ],
+  "has_more": false
+}
