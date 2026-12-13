@@ -33,7 +33,7 @@ These are the only facts the site may state. Adding a new fact requires Pulkit's
 | Stripe | Led modernization of the payments API through 2022; led the launch of Link |
 | Broadridge | Shipped the global proxy notification platform, now 300M+ active users |
 | New York Life | Financial services and insurance engineering; mainframe to cloud-native, event-driven architecture |
-| Early career (tech startup to Fortune 50) | Hands-on engineer building SaaS platforms across education, healthcare and government tech. Led delivery of a $32M K-12 education CRM program for Microsoft (zero to 8M users in 18 months). Founded a medical analytics startup (data aggregation and research platform, 500K users in six months). Led architecture and design of MetLife's open API platform (2,000+ APIs exposed to global partners, 13M+ users, 6 engineering teams). Approved by Pulkit 2026-12-13 |
+| Early career (tech startup to Fortune 50) | As a hands-on engineer, built SaaS platforms across education, healthcare and government. Led Microsoft's $32M K-12 CRM program from zero to 8M users in 18 months, founded a medical analytics startup that hit 500K users in six months, and architected MetLife's open API platform: 2,000+ APIs, 13M+ users. Approved by Pulkit 2026-12-13 |
 | Startup | Co-founded a stealth GenAI startup: enterprise data to AI via semantic search; deployed at Google, Coupang, Outer Labs |
 | Education | MS Computer Science, Hofstra University |
 | Location | New York |
