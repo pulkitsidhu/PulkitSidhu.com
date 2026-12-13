@@ -102,6 +102,7 @@ code,.mono{font-family:var(--mono)}
 .posts a{font-weight:700;font-size:1.15rem;text-decoration:none;line-height:1.3}
 .posts a:hover{text-decoration:underline}
 .posts .meta{font-family:var(--mono);font-size:.78rem;color:var(--slate);margin-top:.3rem}
+.posts .meta a{font-weight:400;font-size:inherit;text-decoration:underline;text-decoration-color:var(--kesri)}
 .sample{font-family:var(--mono);font-size:.72rem;color:var(--kesri-ink);border:1px dashed var(--kesri);border-radius:4px;padding:.05rem .4rem;margin-left:.4rem;vertical-align:middle}
 
 /* contact sheet */
@@ -309,6 +310,8 @@ a.btn{text-decoration:none}
     <ol>
       <li><a href="#profile"><span class="verb get">GET</span>Profile</a></li>
       <li><a href="#experience"><span class="verb get">GET</span>Experience</a></li>
+      <li><a href="#decisions"><span class="verb get">GET</span>Decisions</a></li>
+      <li><a href="#writing"><span class="verb get">GET</span>Writing</a></li>
     </ol>
   </nav>
 
@@ -328,6 +331,7 @@ a.btn{text-decoration:none}
         <div class="hero-links">
           <a class="btn li" href="https://www.linkedin.com/in/pulkitsidhu/" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Connect on LinkedIn</a>
           <!-- Disabled until resume.pdf is added. To enable: <a class="btn" href="resume.pdf">Résumé</a> -->
+          <a class="btn" href="#subscribe" id="hero-sub">Subscribe to the newsletter</a>
           <button class="btn" type="button" disabled title="Résumé coming soon">Résumé</button>
         </div>
       </div>
@@ -384,6 +388,107 @@ a.btn{text-decoration:none}
       </div>
     </section>
 
+    <!-- DECISIONS -->
+    <section class="ep" id="decisions" aria-labelledby="dec-h">
+      <div>
+        <p class="route"><span class="verb get">GET</span>/v1/decisions</p>
+        <h2 id="dec-h">Decisions</h2>
+        <p>Engineers write architecture decision records so the next team knows why, not just what. These are mine: the context, what I chose, and what it cost.</p>
+        <div class="adrs">
+          <details class="adr" open>
+            <summary><span class="id">ADR-001</span><span class="title">Migrate the mainframe in slices, not in one cutover</span><span><span class="state">accepted</span><span class="chev" aria-hidden="true">›</span></span></summary>
+            <div class="body"><dl>
+              <dt>Context</dt><dd>A core system on a legacy mainframe that the business couldn't take offline, with years of undocumented rules inside it.</dd>
+              <dt>Options</dt><dd><ul><li><s>Big-bang rewrite and cutover</s></li><li><s>Lift-and-shift to cloud VMs</s></li><li>Strangler pattern: stream events off the mainframe and move capabilities one at a time</li></ul></dd>
+              <dt>Decision</dt><dd>Strangle it. Each slice moved to cloud-native, event-driven services behind the same contract, with the old path kept as fallback.</dd>
+              <dt>Cost</dt><dd>Running two systems in parallel for longer, and a longer timeline on paper. In exchange, no single night where everything had to work.</dd>
+            </dl></div>
+          </details>
+          <details class="adr">
+            <summary><span class="id">ADR-002</span><span class="title">Treat AI as a delivery model, not a tool rollout</span><span><span class="state">accepted</span><span class="chev" aria-hidden="true">›</span></span></summary>
+            <div class="body"><dl>
+              <dt>Context</dt><dd>AI coding tools were available to everyone, but usage was uneven and nobody could say what it changed.</dd>
+              <dt>Options</dt><dd><ul><li><s>License seats and measure adoption</s></li><li>Redesign how work flows: spec, AI-assisted build, human review, measured outcome</li></ul></dd>
+              <dt>Decision</dt><dd>Change the workflow, then the tooling. Teams owned outcome metrics, not usage metrics.</dd>
+              <dt>Cost</dt><dd>Slower to start and harder to explain than a rollout. It produced $10M+ in efficiency gains that held up.</dd>
+            </dl></div>
+          </details>
+          <details class="adr">
+            <summary><span class="id">ADR-003</span><span class="title">Version the API instead of breaking it</span><span><span class="state">accepted</span><span class="chev" aria-hidden="true">›</span></span></summary>
+            <div class="body"><dl>
+              <dt>Context</dt><dd>Modernizing a payments API that many businesses had already integrated with and could not be forced to change.</dd>
+              <dt>Options</dt><dd><ul><li><s>Ship v2 and deprecate v1 on a deadline</s></li><li>Pin each integration to a version and translate between versions at the edge</li></ul></dd>
+              <dt>Decision</dt><dd>Keep every integration working on the version it was built for, and put the cost of compatibility on us, not on customers.</dd>
+              <dt>Cost</dt><dd>A permanent compatibility layer to maintain. Worth it: no customer had to rewrite anything for us to move forward.</dd>
+            </dl></div>
+          </details>
+        </div>
+      </div>
+      <div class="code" aria-label="Decisions endpoint">
+        <header><span>Request</span><button type="button" data-copy="r3">Copy</button></header>
+        <pre class="req" id="r3">curl https://pulkitsidhu.com/v1/decisions.json</pre>
+        <header><span>Response 200</span></header>
+<pre>{
+  <span class="k1">"object"</span>: <span class="s1">"list"</span>,
+  <span class="k1">"data"</span>: [
+    {
+      <span class="k1">"id"</span>: <span class="s1">"adr_001"</span>,
+      <span class="k1">"title"</span>: <span class="s1">"Migrate the mainframe in slices"</span>,
+      <span class="k1">"status"</span>: <span class="s1">"accepted"</span>,
+      <span class="k1">"pattern"</span>: <span class="s1">"strangler_fig"</span>,
+      <span class="k1">"rejected"</span>: [<span class="s1">"big_bang"</span>, <span class="s1">"lift_and_shift"</span>]
+    },
+    <span class="c1">// adr_002, adr_003</span>
+  ]
+}</pre>
+      </div>
+    </section>
+
+    <!-- WRITING -->
+    <section class="ep" id="writing" aria-labelledby="wr-h">
+      <div>
+        <p class="route"><span class="verb get">GET</span>/v1/writing</p>
+        <h2 id="wr-h">Writing</h2>
+        <p>What I've been thinking about lately: AI in engineering orgs, payments infrastructure, and leading large teams. Every post here is also published on LinkedIn.</p>
+        <ul class="posts">
+          <!-- POSTS: newest first, latest 3 on the home page -->
+          <li><a href="writing/ach-wires-real-time-payments/">ACH and wires were built for a world that closed at 5pm. Real-time payments weren't.</a>
+            <div class="meta">Dec 9, 2026 · 1 min read · <a href="https://www.linkedin.com/posts/pulkitsidhu_payments-realtimepayments-cloudnative-share-7534270115471818752-4Vxx/" rel="noopener" target="_blank">LinkedIn</a></div></li>
+        </ul>
+        <div class="sub" id="subscribe">
+          <h3>Get new posts by email</h3>
+          <p>One email when I publish. I only use your address to send new posts, and you can ask to be removed anytime.</p>
+          <form id="sub-form" action="https://formspree.io/f/myejwdpl" method="POST" novalidate>
+            <label for="sub-email" style="position:absolute;left:-9999px">Email address</label>
+            <input id="sub-email" name="email" type="email" placeholder="you@company.com" autocomplete="email">
+            <input type="hidden" name="_subject" value="New newsletter subscriber on pulkitsidhu.com">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+            <button class="btn primary" type="submit">Subscribe</button>
+          </form>
+          <p class="msg" id="sub-msg" aria-live="polite" hidden></p>
+          <p class="alt">Prefer LinkedIn? <a href="https://www.linkedin.com/in/pulkitsidhu/" rel="noopener" target="_blank">Follow me there</a> and you'll see every post in your feed.</p>
+        </div>
+      </div>
+      <div class="code" aria-label="Writing endpoint">
+        <header><span>Request</span><button type="button" data-copy="r4">Copy</button></header>
+        <pre class="req" id="r4">curl https://pulkitsidhu.com/v1/writing.json</pre>
+        <header><span>Response 200</span></header>
+<pre>{
+  <span class="k1">"object"</span>: <span class="s1">"list"</span>,
+  <span class="k1">"data"</span>: [
+    {
+      <span class="k1">"id"</span>: <span class="s1">"ach_wires_real_time_payments"</span>,
+      <span class="k1">"date"</span>: <span class="s1">"2026-12-09"</span>,
+      <span class="k1">"channels"</span>: [<span class="s1">"pulkitsidhu.com"</span>, <span class="s1">"linkedin"</span>],
+      <span class="k1">"read_minutes"</span>: <span class="n1">1</span>
+    }
+  ],
+  <span class="c1">// new posts sync here on publish</span>
+  <span class="k1">"has_more"</span>: <span class="n1">false</span>
+}</pre>
+      </div>
+    </section>
+
     <!-- CHANGELOG -->
     <!-- Hidden until Phase 5 (Contact + Meta). Keep adding lines here. -->
     <section class="ep wide" id="changelog" aria-labelledby="cl-h" hidden>
@@ -392,6 +497,7 @@ a.btn{text-decoration:none}
         <h2 id="cl-h">Changelog</h2>
         <p>This site is a product, so it ships like one.</p>
         <ol class="log" reversed>
+          <li><span class="h">v0.8.0</span><span class="d">2026-12-13</span><span class="m">Phase 2: Decisions and Writing, with a working newsletter signup.</span></li>
           <li><span class="h">v0.7.1</span><span class="d">2026-12-13</span><span class="m">Rewrote the hero introduction and the Capital One and New York Life entries, and added early-career experience.</span></li>
           <li><span class="h">v0.7.0</span><span class="d">2026-12-13</span><span class="m">Phase 1 launch: Profile and Experience are live on pulkitsidhu.com.</span></li>
           <li><span class="h">v0.6.1</span><span class="d">2026-12-13</span><span class="m">Replaced the profile code panel with a headshot, served as a real API response.</span></li>
@@ -431,7 +537,7 @@ a.btn{text-decoration:none}
     <div class="chips">
       <button class="chip" type="button">What does he do at Capital One?</button>
       <button class="chip" type="button">What has he built at Stripe?</button>
-      <button class="chip" type="button">Has he moved systems off the mainframe?</button>
+      <button class="chip" type="button">How does he run large migrations?</button>
       <button class="chip" type="button">What did his startup do?</button>
     </div>
   </div>
@@ -540,9 +646,10 @@ ask.addEventListener('click',e=>{ if(e.target===ask) ask.close(); });
 const pal=document.getElementById('pal'), pq=document.getElementById('pal-q'), pl=document.getElementById('pal-list');
 const go=id=>()=>document.getElementById(id).scrollIntoView();
 const CMDS=[
-  ['Profile','Jump to',go('profile')],['Experience','Jump to',go('experience')],
+  ['Profile','Jump to',go('profile')],['Experience','Jump to',go('experience')],['Decisions','Jump to',go('decisions')],['Writing','Jump to',go('writing')],
   ['Ask Pulkit a question','Action',()=>setTimeout(openAsk,0)],
   ['Open LinkedIn profile','Action',()=>window.open('https://www.linkedin.com/in/pulkitsidhu/','_blank','noopener')],
+  ['Subscribe to the newsletter','Action',()=>{document.getElementById('subscribe').scrollIntoView();setTimeout(()=>document.getElementById('sub-email').focus(),400);}],
   ['Copy profile API request','Action',()=>navigator.clipboard?.writeText('curl https://pulkitsidhu.com/v1/profile.json')],
   ['View this site on GitHub','Action',()=>location.href='https://github.com/pulkitsidhu/PulkitSidhu.com'],
 ];
@@ -572,6 +679,24 @@ pal.addEventListener('click',e=>{ if(e.target===pal) pal.close(); });
 document.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); pal.open?pal.close():openPal(); }
 });
+
+// ---------- Newsletter signup (Formspree; the form's action holds the endpoint) ----------
+const sf=document.getElementById('sub-form'), se=document.getElementById('sub-email'), sm=document.getElementById('sub-msg');
+const say=(cls,txt)=>{ sm.hidden=false; sm.className='msg '+cls; sm.textContent=txt; };
+sf.addEventListener('submit',async e=>{
+  e.preventDefault(); const v=se.value.trim();
+  if(!v){ say('bad','Enter your email address.'); se.focus(); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ say('bad',"That email doesn't look right. Check it and try again."); se.focus(); return; }
+  const btn=sf.querySelector('button[type=submit]'); btn.disabled=true; say('','Subscribing…');
+  try{
+    const r=await fetch(sf.action,{method:'POST',body:new FormData(sf),headers:{Accept:'application/json'}});
+    if(!r.ok) throw new Error(r.status);
+    say('good',"You're subscribed. I'll email you when I publish."); se.value='';
+  }catch{ say('bad','Something went wrong. Try again in a minute, or follow me on LinkedIn.'); }
+  finally{ btn.disabled=false; }
+});
+se.addEventListener('input',()=>{ sm.hidden=true; });
+document.getElementById('hero-sub').addEventListener('click',()=>setTimeout(()=>se.focus({preventScroll:true}),500));
 
 // ---------- Live transaction counter (estimate: 3B/day ≈ 34,722/s) ----------
 (function(){
