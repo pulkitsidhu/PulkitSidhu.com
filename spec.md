@@ -137,7 +137,7 @@ Attribute list: email, LinkedIn, GitHub, résumé. The code panel shows a joke `
 Semantic versions, date and one-line description. Newest first.
 
 ### 4.12 Footer
-`© {year}. Hand-built by Pulkit Sidhu` and `deploy <short commit hash> on main`, linked to the commit on GitHub. The hash is injected at build time.
+`© 2027. Hand-built by Pulkit Sidhu` (fixed year, set by Pulkit) and `deploy <short commit hash> on main`, linked to the commit on GitHub. The hash is injected at build time.
 
 ### 4.13 ⌘K command menu
 Opens with ⌘K / Ctrl+K or the Search button. Filter by typing, arrow keys to move, Enter to run, Esc to close.

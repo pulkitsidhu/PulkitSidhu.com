@@ -406,7 +406,7 @@ a.btn{text-decoration:none}
     </section>
 
     <footer>
-      <span>© <span id="yr">2026</span>. Hand-built by Pulkit Sidhu</span>
+      <span>© 2027. Hand-built by Pulkit Sidhu</span>
       <span>deploy <a href="https://github.com/pulkitsidhu/PulkitSidhu.com/commits/main" id="sha">latest</a> on main</span>
     </footer>
   </main>
@@ -590,7 +590,6 @@ term.addEventListener('click',async()=>{
   setTimeout(()=>termR.textContent='{ "status": 200, "hint": "click to copy" }',2200);
 });
 
-document.getElementById('yr').textContent=new Date().getFullYear();
 
 // ---------- Footer: real deploy hash from GitHub (stand-in until the Astro build injects it) ----------
 fetch('https://api.github.com/repos/pulkitsidhu/PulkitSidhu.com/commits/main')
