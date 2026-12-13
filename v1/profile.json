@@ -1,0 +1,25 @@
+{
+  "object": "engineering_leader",
+  "name": "Pulkit Sidhu",
+  "role": "Sr. Director, Software Engineering",
+  "org": "Capital One, Global Payment Network (GPN) Tech",
+  "focus": "Modernizing Payments Tokenization",
+  "location": "New York",
+  "scope": [
+    "authorization",
+    "tokenization",
+    "digital_wallets",
+    "partner_integrations"
+  ],
+  "daily_transactions": "3B+",
+  "largest_org": 400,
+  "senior_director_reports": 7,
+  "years_experience": "20+",
+  "education": "MS Computer Science, Hofstra University",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/your-handle",
+    "newsletter": "https://pulkitsidhu.com/#writing",
+    "llms_txt": "https://pulkitsidhu.com/llms.txt",
+    "photo": "https://pulkitsidhu.com/v1/profile/photo.jpg"
+  }
+}

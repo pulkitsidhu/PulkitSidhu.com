@@ -1,0 +1,33 @@
+{
+  "object": "list",
+  "draft": true,
+  "data": [
+    {
+      "id": "adr_001",
+      "title": "Migrate the mainframe in slices, not in one cutover",
+      "status": "accepted",
+      "pattern": "strangler_fig",
+      "rejected": [
+        "big_bang",
+        "lift_and_shift"
+      ]
+    },
+    {
+      "id": "adr_002",
+      "title": "Treat AI as a delivery model, not a tool rollout",
+      "status": "accepted",
+      "rejected": [
+        "license_seats_and_measure_adoption"
+      ]
+    },
+    {
+      "id": "adr_003",
+      "title": "Version the API instead of breaking it",
+      "status": "accepted",
+      "rejected": [
+        "ship_v2_and_deprecate_v1_on_a_deadline"
+      ]
+    }
+  ],
+  "has_more": false
+}

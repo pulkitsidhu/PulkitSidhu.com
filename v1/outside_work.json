@@ -1,0 +1,18 @@
+{
+  "object": "human",
+  "home": "New York",
+  "family": {
+    "partner": 1,
+    "sons": 2
+  },
+  "photography": {
+    "style": "street"
+  },
+  "instrument": "dilruba",
+  "youtube": "Sikh Kirtan and Katha",
+  "side_projects": [
+    "sikhtunes",
+    "nihang_singh_armory",
+    "virsa"
+  ]
+}

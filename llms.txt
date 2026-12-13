@@ -1,0 +1,13 @@
+# Pulkit Sidhu
+
+> Pulkit Sidhu is a Sr. Director of Software Engineering at Capital One in Global Payment Network Tech, leading the modernization of Payments Tokenization. 20+ years building payments and finance platforms at Stripe, Broadridge, TIAA and New York Life. Based in New York.
+
+## Machine-readable profile
+- [Profile](https://pulkitsidhu.com/v1/profile.json): role, scope, scale
+- [Experience](https://pulkitsidhu.com/v1/experience.json): roles and highlights
+- [Decisions](https://pulkitsidhu.com/v1/decisions.json): architecture decision records
+- [Writing](https://pulkitsidhu.com/v1/writing.json): posts, also published on LinkedIn
+
+## Pages
+- [Home](https://pulkitsidhu.com/): full profile
+- [Working with me](https://pulkitsidhu.com/#readme): leadership operating manual
