@@ -500,6 +500,7 @@ a.btn{text-decoration:none}
         <h2 id="cl-h">Changelog</h2>
         <p>This site is a product, so it ships like one.</p>
         <ol class="log" reversed>
+          <li><span class="h">v0.8.4</span><span class="d">2026-12-13</span><span class="m">Removed "View this site on GitHub" from the ⌘K menu.</span></li>
           <li><span class="h">v0.8.3</span><span class="d">2026-12-13</span><span class="m">Centered the headshot panel in the hero.</span></li>
           <li><span class="h">v0.8.2</span><span class="d">2026-12-13</span><span class="m">New post: AI spend needs instrumentation before spending caps.</span></li>
           <li><span class="h">v0.8.1</span><span class="d">2026-12-13</span><span class="m">New post: AI in Payments has a data quality problem, not an adoption problem.</span></li>
@@ -657,7 +658,6 @@ const CMDS=[
   ['Open LinkedIn profile','Action',()=>window.open('https://www.linkedin.com/in/pulkitsidhu/','_blank','noopener')],
   ['Subscribe to the newsletter','Action',()=>{document.getElementById('subscribe').scrollIntoView();setTimeout(()=>document.getElementById('sub-email').focus(),400);}],
   ['Copy profile API request','Action',()=>navigator.clipboard?.writeText('curl https://pulkitsidhu.com/v1/profile.json')],
-  ['View this site on GitHub','Action',()=>location.href='https://github.com/pulkitsidhu/PulkitSidhu.com'],
 ];
 let sel=0, shown=CMDS;
 function render(){
