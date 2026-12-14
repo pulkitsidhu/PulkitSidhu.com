@@ -141,7 +141,7 @@ Semantic versions, date and one-line description. Newest first.
 
 ### 4.13 ⌘K command menu
 Opens with ⌘K / Ctrl+K or the Search button. Filter by typing, arrow keys to move, Enter to run, Esc to close.
-Commands: jump to each section; Ask Pulkit a question; Open LinkedIn profile; Subscribe to the newsletter; Email Pulkit; Download résumé; Copy profile API request; View this site on GitHub.
+Commands: jump to each section; Ask Pulkit a question; Open LinkedIn profile; Subscribe to the newsletter; Email Pulkit; Download résumé; Copy profile API request.
 
 ### 4.14 Ask Pulkit
 - Opened from the top-bar button, the **floating square button at bottom left**, and ⌘K.
