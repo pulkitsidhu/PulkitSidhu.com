@@ -101,7 +101,7 @@ Highlights the section in view.
   { "status": 200, "hint": "click to copy" }
   ```
   On copy: `{ "status": 200, "copied": true }`. If the clipboard is blocked: `{ "status": 403, "error": "clipboard blocked, select and copy instead" }`.
-- Buttons: **Connect on LinkedIn** (blue), **Subscribe to the newsletter** (scrolls to the signup and focuses it), **Résumé**.
+- Buttons: **Connect on LinkedIn** (blue), **Subscribe to the newsletter** (scrolls to the signup and focuses it). No résumé button (D23).
 - Right: headshot in a response panel (navy, 10px radius). Header: `GET /v1/profile/photo.jpg` and a green `200 OK` badge. Footer: `content-type: image/jpeg` · `subject: "Pulkit Sidhu"` · `location: "New York"`. The image is served for real at `/v1/profile/photo.jpg` (760 × 817). Alt text: "Pulkit Sidhu".
 
 ### 4.5 Experience, `GET /v1/experience`
@@ -131,7 +131,7 @@ Full-width file view: `README.md` tab, repo path `pulkitsidhu/working-with-pulki
 - No photos of family.
 
 ### 4.10 Contact, `POST /v1/contact`
-Attribute list: email, LinkedIn, GitHub, résumé. The code panel shows a joke `202 accepted` response, with the comment "the one fake endpoint. Email me instead."
+Attribute list: email, LinkedIn, GitHub. The code panel shows a joke `202 accepted` response, with the comment "the one fake endpoint. Email me instead."
 
 ### 4.11 Changelog, `GET /CHANGELOG`
 Semantic versions, date and one-line description. Newest first.
@@ -141,7 +141,7 @@ Semantic versions, date and one-line description. Newest first.
 
 ### 4.13 ⌘K command menu
 Opens with ⌘K / Ctrl+K or the Search button. Filter by typing, arrow keys to move, Enter to run, Esc to close.
-Commands: jump to each section; Ask Pulkit a question; Open LinkedIn profile; Subscribe to the newsletter; Email Pulkit; Download résumé; Copy profile API request.
+Commands: jump to each section; Ask Pulkit a question; Open LinkedIn profile; Subscribe to the newsletter; Email Pulkit; Copy profile API request.
 
 ### 4.14 Ask Pulkit
 - Opened from the top-bar button, the **floating square button at bottom left**, and ⌘K.
@@ -250,12 +250,12 @@ The site ships section by section, in this order:
 | D20 | Headshot replaces the hero code panel, framed as an API response (B1) | Accepted |
 | D21 | Photo overlays: detokenize (B2), inspector (B3), curl headers (B4) | Rejected |
 | D22 | Position Pulkit as a software engineering leader; never describe any role as program management | Accepted |
+| D23 | No résumé on the site (no button, download or ⌘K command) | Accepted |
 
 ## 9. Open items before launch
 
 - [x] LinkedIn profile URL: https://www.linkedin.com/in/pulkitsidhu/ (Phase 1 files updated; later-phase sections still say `your-handle` and get fixed as each phase ships)
 - [ ] Real email address
-- [ ] `resume.pdf`
 - [ ] 6 street photos for the contact sheet
 - [x] Decisions approved by Pulkit (2026-12-13), badge removed
 - [ ] Rewrite Working with me in Pulkit's own words, then remove its `draft copy` badge
