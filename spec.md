@@ -94,13 +94,14 @@ Highlights the section in view.
 - Name scrambles from random hex into "Pulkit Sidhu" over about 1.1s.
 - Lede: "I lead engineering for digital payments: authorization, tokenization and wallets, on systems that move billions of transactions a day."
 - Supporting line (Pulkit's words): "Engineering leader, modernizing Payments Tokenization on high throughput and sub-millisecond latency on distributed global systems. Over 20+ years at Stripe, Broadridge and New York Life, I've moved mainframes to cloud-native and built 400+ engineer organizations. Now: AI-led delivery and building the AI-native engineering org."
-- **Terminal block** (above the buttons, click to copy):
+- **Terminal block** (above the buttons; a `Terminal` header with its own **Copy** button, and clicking anywhere on the block also copies):
   ```
   # every endpoint on this page is live. try one.
   ~ $ curl pulkitsidhu.com/v1/profile.json▍
   { "status": 200, "hint": "click to copy" }
   ```
   On copy: `{ "status": 200, "copied": true }`. If the clipboard is blocked: `{ "status": 403, "error": "clipboard blocked, select and copy instead" }`.
+  Live terminal (D24): after the name detokenizes, the command types in, a short "···" pause, then the response types back. The Experience, Decisions and Writing code panels do the same the first time they scroll into view: the `curl` request types in, then the response streams in line by line. Reduced motion or no JavaScript: everything shows at once.
 - Buttons: **Connect on LinkedIn** (blue), **Subscribe to the newsletter** (scrolls to the signup and focuses it). No résumé button (D23).
 - Right: headshot in a response panel (navy, 10px radius). Header: `GET /v1/profile/photo.jpg` and a green `200 OK` badge. Footer: `content-type: image/jpeg` · `subject: "Pulkit Sidhu"` · `location: "New York"`. The image is served for real at `/v1/profile/photo.jpg` (760 × 817). Alt text: "Pulkit Sidhu".
 
@@ -122,7 +123,7 @@ Approved by Pulkit as his own on 2026-12-13, so the `draft copy` badge is remove
 - See §6 for publishing.
 
 ### 4.8 Working with me, `GET /README.md`
-Full-width file view: `README.md` tab, repo path `pulkitsidhu/working-with-pulkit`, line numbers, Markdown-style `#` and `##` markers. Sections: intro, How I make decisions, 1:1s, What I expect from senior leaders, Escalating to me. Marked **draft copy** until Pulkit rewrites it.
+Full-width file view: `README.md` tab, repo path `pulkitsidhu/working-with-pulkit`, line numbers, Markdown-style `#` and `##` markers. Sections: intro, How I make decisions, 1:1s, What I expect from senior leaders, Escalating to me. Approved by Pulkit as his own on 2026-12-17, so it has no `draft copy` badge.
 
 ### 4.9 Outside work, `GET /v1/outside_work`
 - Intro: New York, wife, two sons, camera, dilruba, Kirtan channel.
@@ -251,6 +252,7 @@ The site ships section by section, in this order:
 | D21 | Photo overlays: detokenize (B2), inspector (B3), curl headers (B4) | Rejected |
 | D22 | Position Pulkit as a software engineering leader; never describe any role as program management | Accepted |
 | D23 | No résumé on the site (no button, download or ⌘K command) | Accepted |
+| D24 | Live terminal: code-panel requests type in and responses stream back on first view; hero terminal has its own Copy button; reduced motion shows everything at once | Accepted |
 
 ## 9. Open items before launch
 
@@ -258,7 +260,7 @@ The site ships section by section, in this order:
 - [ ] Real email address
 - [ ] 6 street photos for the contact sheet
 - [x] Decisions approved by Pulkit (2026-12-13), badge removed
-- [ ] Rewrite Working with me in Pulkit's own words, then remove its `draft copy` badge
+- [x] Working with me approved by Pulkit (2026-12-17), no badge
 - [ ] Replace the 3 sample posts with real posts, or hide the list until the first post
 - [ ] Choose a newsletter provider (Buttondown or Kit)
 - [ ] Original high-resolution stage photo for a sharper `og.jpg`

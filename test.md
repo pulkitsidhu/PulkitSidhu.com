@@ -32,7 +32,7 @@ Legend: 🤖 = should be automated in CI (Playwright or shell). 👀 = manual ch
 |---|---|---|
 | C-01 🤖 | Search all built files for the nickname (pattern `j[a]y`, case-insensitive) | None, including meta tags, JSON, `llms.txt` and the RSS feed. |
 | C-02 👀 | Compare every number on the page with spec.md §2 "Approved facts" | Every claim is listed there. |
-| C-03 🤖 | Search for `draft copy` badges | Present on Decisions and Working with me until Pulkit removes them deliberately. |
+| C-03 🤖 | Search for `draft copy` badges | None on the page: Decisions and Working with me were approved by Pulkit. Any new Claude-written section keeps its badge until he approves it. |
 | C-04 🤖 | Search for `your-handle`, `hello@pulkitsidhu.com` placeholder, `TODO` | Before launch: list them. At launch: none left. |
 | C-05 👀 | Read Decisions and all posts | No confidential or internal Capital One details. |
 | C-06 🤖 | Count `<img` in the hero; search for a `#speaking` section | Exactly one: the headshot. No Speaking section (spec D11, D20). |
@@ -62,11 +62,14 @@ Legend: 🤖 = should be automated in CI (Playwright or shell). 👀 = manual ch
 | H-06 🤖 | Read the hero image's `alt` | "Pulkit Sidhu" |
 | H-07 👀 | Mobile 390px | Photo stacks under the buttons, full width, face not cropped |
 | H-05 🤖 | Order of elements | Lede → supporting line → terminal block → buttons (terminal above the buttons). |
-| H-06 🤖 | Click the terminal block | Clipboard holds `curl https://pulkitsidhu.com/v1/profile.json`; response line shows `"copied": true`, then resets after about 2s. |
+| H-06 🤖 | Click the terminal block or its **Copy** button | Clipboard holds `curl https://pulkitsidhu.com/v1/profile.json`; response line shows `"copied": true`, then resets after about 2s. |
 | H-07 👀 | Open the page from `file://` in a browser that blocks the clipboard | Response line shows the `403` message instead of failing silently. |
 | H-08 🤖 | Click **Connect on LinkedIn** | Opens the LinkedIn profile in a new tab. |
 | H-09 🤖 | Click **Subscribe to the newsletter** | Scrolls to the signup box; email field gets focus. |
 | H-10 🤖 | Hero buttons | Only **Connect on LinkedIn** and **Subscribe to the newsletter**. No Résumé button (D23). |
+| H-11 👀 | Load the page, then scroll to Experience | Hero command types in, "···", then the hint types back. Each code panel types its `curl` request and streams the response the first time it scrolls into view, and never again. |
+| H-12 🤖 | Reduced motion on | Hero terminal and all code panels show their full text immediately, with no typing. |
+| H-13 🤖 | Click a panel's **Copy** while it is still typing | Clipboard holds the full `curl` command, not the partly typed one. |
 
 ## 4. Sidebar and navigation
 

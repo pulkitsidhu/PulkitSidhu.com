@@ -85,7 +85,7 @@ code,.mono{font-family:var(--mono)}
 .code pre{margin:0;padding:1rem;overflow:auto;white-space:pre}
 .code .req{color:var(--code-dim);border-bottom:1px solid #22324F}
 .k1{color:var(--code-key)} .s1{color:var(--code-str)} .n1{color:var(--code-num)} .c1{color:var(--code-dim)}
-/* hero photo, framed as an API response (spec D24) */
+/* hero photo, framed as an API response (spec D20) */
 .photo{margin:0;width:100%;max-width:24rem;justify-self:center}
 .photo header{border-bottom:0}
 .photo .pv{color:var(--code-num);font-weight:700}
@@ -239,9 +239,16 @@ dialog.modal::backdrop{background:rgba(19,32,58,.45)}
 .term .c{color:var(--code-dim)}
 .term .ps{color:var(--kesri);margin-right:.5rem}
 .term .r{color:var(--code-num)}
-.term .cur{display:inline-block;width:.55em;height:1.05em;background:var(--code-ink);vertical-align:-.15em;margin-left:.2rem;animation:blink 1.1s steps(1) infinite}
+.term .cur,.code .cur{display:inline-block;width:.55em;height:1.05em;background:var(--code-ink);vertical-align:-.15em;margin-left:.2rem;animation:blink 1.1s steps(1) infinite}
+.term header{display:flex;justify-content:space-between;align-items:center;margin:-.8rem -1rem .45rem;padding:.45rem 1rem;border-bottom:1px solid #22324F;color:var(--code-dim);font-size:.75rem}
+.term .r{min-height:1.6em}
+.term-copy{font:inherit;color:var(--code-ink);background:transparent;border:1px solid #2E4163;border-radius:5px;padding:.15rem .55rem;cursor:pointer}
+.term-copy:hover{border-color:var(--kesri)}
+/* live terminal: request types in, response streams back (spec D24) */
+.pend::after{content:'···';display:inline-block;overflow:hidden;width:0;vertical-align:bottom;margin-left:.35rem;animation:dots .9s steps(4) infinite}
+@keyframes dots{to{width:4ch}}
 @keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.term .cur{animation:none}}
+@media (prefers-reduced-motion:reduce){.term .cur,.code .cur,.pend::after{animation:none}}
 .txc{position:relative;display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.8rem;color:var(--slate);cursor:help;white-space:nowrap}
 .txc i{width:8px;height:8px;border-radius:50%;background:#2FA36B;display:inline-block;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
@@ -311,6 +318,7 @@ a.btn{text-decoration:none}
       <li><a href="#experience"><span class="verb get">GET</span>Experience</a></li>
       <li><a href="#decisions"><span class="verb get">GET</span>Decisions</a></li>
       <li><a href="#writing"><span class="verb get">GET</span>Writing</a></li>
+      <li><a href="#readme"><span class="verb get">GET</span>Working with me</a></li>
     </ol>
   </nav>
 
@@ -322,11 +330,12 @@ a.btn{text-decoration:none}
         <h1 class="name" id="name">Pulkit Sidhu</h1>
         <p class="lede">I lead engineering for digital payments: authorization, tokenization and wallets, on systems that move billions of transactions a day.</p>
         <p class="muted">Engineering leader, modernizing Payments Tokenization on high throughput and sub-millisecond latency on distributed global systems. Over 20+ years at Stripe, Broadridge and New York Life, I've moved mainframes to cloud-native and built 400+ engineer organizations. Now: AI-led delivery and building the AI-native engineering org.</p>
-        <button class="term" type="button" id="term" aria-label="Copy: curl pulkitsidhu.com/v1/profile.json">
+        <div class="term" id="term">
+          <header><span>Terminal</span><button class="term-copy" type="button" id="term-copy" aria-label="Copy: curl https://pulkitsidhu.com/v1/profile.json">Copy</button></header>
           <span class="c"># every endpoint on this page is live. try one.</span>
-          <span><span class="ps">~ $</span> curl pulkitsidhu.com/v1/profile.json<span class="cur" aria-hidden="true"></span></span>
-          <span class="r" id="term-r">{ "status": 200, "hint": "click to copy" }</span>
-        </button>
+          <span><span class="ps">~ $</span> <span id="term-cmd">curl pulkitsidhu.com/v1/profile.json</span><span class="cur" aria-hidden="true"></span></span>
+          <span class="r" id="term-r" aria-live="polite">{ "status": 200, "hint": "click to copy" }</span>
+        </div>
         <div class="hero-links">
           <a class="btn li" href="https://www.linkedin.com/in/pulkitsidhu/" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Connect on LinkedIn</a>
           <a class="btn" href="#subscribe" id="hero-sub">Subscribe to the newsletter</a>
@@ -490,6 +499,46 @@ a.btn{text-decoration:none}
       </div>
     </section>
 
+    <!-- README -->
+    <section class="ep wide" id="readme" aria-labelledby="rd-h">
+      <div>
+        <p class="route"><span class="verb get">GET</span>/README.md</p>
+        <h2 id="rd-h">Working with me</h2>
+        <p>A user manual for anyone who reports to me, works alongside me, or is thinking about it.</p>
+        <div class="file">
+          <div class="tabs"><span class="tab">README.md</span><span class="path">pulkitsidhu/working-with-pulkit</span></div>
+          <div class="md"><div class="ln" aria-hidden="true">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23<br>24<br>25<br>26</div>
+          <div class="tx">
+            <h3>Working with Pulkit</h3>
+            <p>I'm an engineer who ended up leading large organizations. I still read code, design reviews and incident timelines myself.</p>
+            <h4>How I make decisions</h4>
+            <ul>
+              <li>Reversible decisions get made fast, by whoever is closest to the work.</li>
+              <li>Irreversible ones get written down first: context, options, what we're giving up.</li>
+              <li>Disagree with me in writing, early. After we decide, we all commit.</li>
+            </ul>
+            <h4>1:1s</h4>
+            <ul>
+              <li>Your agenda, not mine. Bring the thing you're stuck on.</li>
+              <li>I'll ask what you'd do if I weren't in the room.</li>
+            </ul>
+            <h4>What I expect from senior leaders</h4>
+            <ul>
+              <li>Know your system well enough to draw it from memory.</li>
+              <li>Grow the people who will replace you.</li>
+              <li>Tell me the number before I find it.</li>
+            </ul>
+            <h4>Escalating to me</h4>
+            <ul>
+              <li>Bad news early beats good news late. I'll never punish the messenger.</li>
+              <li>Come with what happened, what it affects, and what you need from me.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+
     <!-- CHANGELOG -->
     <!-- Hidden until Phase 5 (Contact + Meta). Keep adding lines here. -->
     <section class="ep wide" id="changelog" aria-labelledby="cl-h" hidden>
@@ -498,6 +547,8 @@ a.btn{text-decoration:none}
         <h2 id="cl-h">Changelog</h2>
         <p>This site is a product, so it ships like one.</p>
         <ol class="log" reversed>
+          <li><span class="h">v0.10.0</span><span class="d">2026-12-17</span><span class="m">Phase 3: Working with me, a README for anyone who works with Pulkit.</span></li>
+          <li><span class="h">v0.9.0</span><span class="d">2026-12-17</span><span class="m">Code panels now run like a live terminal: the request types in and the response streams back. The hero terminal has its own Copy button.</span></li>
           <li><span class="h">v0.8.5</span><span class="d">2026-12-17</span><span class="m">Removed the Résumé button from the hero.</span></li>
           <li><span class="h">v0.8.4</span><span class="d">2026-12-13</span><span class="m">Removed "View this site on GitHub" from the ⌘K menu.</span></li>
           <li><span class="h">v0.8.3</span><span class="d">2026-12-13</span><span class="m">Centered the headshot panel in the hero.</span></li>
@@ -578,7 +629,7 @@ a.btn{text-decoration:none}
 // ---------- Copy buttons ----------
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
   const src=document.getElementById(b.dataset.copy);
-  try{ await navigator.clipboard.writeText(src.innerText); b.textContent='Copied'; }
+  try{ await navigator.clipboard.writeText(src.dataset.full||src.innerText); b.textContent='Copied'; }
   catch{ b.textContent='Copy failed'; }
   setTimeout(()=>b.textContent='Copy',1500);
 }));
@@ -652,7 +703,7 @@ ask.addEventListener('click',e=>{ if(e.target===ask) ask.close(); });
 const pal=document.getElementById('pal'), pq=document.getElementById('pal-q'), pl=document.getElementById('pal-list');
 const go=id=>()=>document.getElementById(id).scrollIntoView();
 const CMDS=[
-  ['Profile','Jump to',go('profile')],['Experience','Jump to',go('experience')],['Decisions','Jump to',go('decisions')],['Writing','Jump to',go('writing')],
+  ['Profile','Jump to',go('profile')],['Experience','Jump to',go('experience')],['Decisions','Jump to',go('decisions')],['Writing','Jump to',go('writing')],['Working with me','Jump to',go('readme')],
   ['Ask Pulkit a question','Action',()=>setTimeout(openAsk,0)],
   ['Open LinkedIn profile','Action',()=>window.open('https://www.linkedin.com/in/pulkitsidhu/','_blank','noopener')],
   ['Subscribe to the newsletter','Action',()=>{document.getElementById('subscribe').scrollIntoView();setTimeout(()=>document.getElementById('sub-email').focus(),400);}],
@@ -712,13 +763,86 @@ document.getElementById('hero-sub').addEventListener('click',()=>setTimeout(()=>
   if(reduce){ setInterval(tick,1000); } else { (function f(){ tick(); setTimeout(()=>requestAnimationFrame(f),80); })(); }
 })();
 
-// ---------- Hero terminal line: click to copy ----------
-const term=document.getElementById('term'), termR=document.getElementById('term-r');
+// ---------- Live terminal (spec D24): commands type in, a short pause, then the response streams back ----------
+const live=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function typeInto(el,text,ms,stop=()=>false){
+  for(let i=1;i<=text.length;i++){ if(stop()) return; el.textContent=text.slice(0,i); await wait(ms); }
+}
+
+// Hero terminal: Copy button (or click anywhere on the block) copies the request
+const term=document.getElementById('term'), termR=document.getElementById('term-r'),
+      termCmd=document.getElementById('term-cmd'), termCopy=document.getElementById('term-copy');
+const TERM_CMD='curl https://pulkitsidhu.com/v1/profile.json', TERM_HINT='{ "status": 200, "hint": "click to copy" }';
+let termTouched=false, termT;
+async function termSay(text){
+  termR.textContent='';
+  if(live){ termR.setAttribute('aria-busy','true'); termR.classList.add('pend'); await wait(350); termR.classList.remove('pend'); await typeInto(termR,text,6); termR.removeAttribute('aria-busy'); }
+  else termR.textContent=text;
+}
 term.addEventListener('click',async()=>{
-  try{ await navigator.clipboard.writeText('curl https://pulkitsidhu.com/v1/profile.json'); termR.textContent='{ "status": 200, "copied": true }'; }
-  catch{ termR.textContent='{ "status": 403, "error": "clipboard blocked, select and copy instead" }'; }
-  setTimeout(()=>termR.textContent='{ "status": 200, "hint": "click to copy" }',2200);
+  termTouched=true; clearTimeout(termT);
+  termCmd.textContent=termCmd.dataset.full||termCmd.textContent; termR.style.visibility='';
+  let ok=true;
+  try{ await navigator.clipboard.writeText(TERM_CMD); }catch{ ok=false; }
+  termCopy.textContent=ok?'Copied':'Copy failed';
+  await termSay(ok?'{ "status": 200, "copied": true }':'{ "status": 403, "error": "clipboard blocked, select and copy instead" }');
+  termT=setTimeout(()=>{ termCopy.textContent='Copy'; termR.textContent=TERM_HINT; },2200);
 });
+if(live){
+  termCmd.dataset.full=termCmd.textContent; termCmd.textContent=''; termR.style.visibility='hidden';
+  (async()=>{
+    await wait(1500);                                   // let the name detokenize first
+    await typeInto(termCmd,termCmd.dataset.full,38,()=>termTouched);
+    if(termTouched) return;
+    termR.textContent=''; termR.style.visibility=''; termR.classList.add('pend');
+    await wait(500);                                    // the request is "in flight"
+    if(termTouched) return;
+    termR.classList.remove('pend');
+    termR.setAttribute('aria-busy','true');
+    await typeInto(termR,TERM_HINT,8,()=>termTouched);
+    termR.removeAttribute('aria-busy');
+  })();
+}
+
+// Endpoint panels: run each request the first time its panel scrolls into view
+function streamLines(pre,perLine){
+  return new Promise(done=>{
+    const cs=getComputedStyle(pre), lh=parseFloat(cs.lineHeight), pad=parseFloat(cs.paddingTop);
+    const lines=pre.textContent.replace(/\n$/,'').split('\n').length, H=pre.offsetHeight; let t0;
+    (function f(now){
+      t0??=now; const n=Math.min(lines,Math.floor((now-t0)/perLine)+1);
+      pre.style.clipPath=`inset(0 0 ${Math.max(0,H-(pad+n*lh))}px 0)`;
+      if(n<lines) requestAnimationFrame(f); else { pre.style.clipPath=''; done(); }
+    })(performance.now());
+  });
+}
+if(live && 'IntersectionObserver' in window){
+  const panels=[...document.querySelectorAll('.ep > .code')].filter(c=>c.querySelector('pre.req'));
+  panels.forEach(c=>{
+    const req=c.querySelector('pre.req'), head=req.nextElementSibling, res=head.nextElementSibling;
+    req.dataset.full=req.textContent;
+    req.innerHTML='<span class="cur" aria-hidden="true"></span>';
+    head.dataset.full=head.firstElementChild.textContent; head.firstElementChild.textContent='Response';
+    res.style.clipPath='inset(0 0 100% 0)';
+  });
+  const run=async c=>{
+    const req=c.querySelector('pre.req'), head=req.nextElementSibling, label=head.firstElementChild, res=head.nextElementSibling;
+    const txt=document.createElement('span'), cur=req.querySelector('.cur');
+    req.insertBefore(txt,cur);
+    await wait(250);
+    await typeInto(txt,req.dataset.full,16);          // type the curl command
+    req.textContent=req.dataset.full;                   // drop the cursor
+    label.classList.add('pend');
+    await wait(450);                                    // brief pause while it "runs"
+    label.classList.remove('pend'); label.textContent=head.dataset.full;
+    await streamLines(res,28);                          // output streams in, line by line
+  };
+  const pio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ pio.unobserve(e.target); run(e.target); }
+  }),{threshold:.35});
+  panels.forEach(c=>pio.observe(c));
+}
 
 
 // ---------- Footer: real deploy hash from GitHub (stand-in until the Astro build injects it) ----------
