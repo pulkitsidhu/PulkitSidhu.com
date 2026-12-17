@@ -62,11 +62,14 @@ Legend: 🤖 = should be automated in CI (Playwright or shell). 👀 = manual ch
 | H-06 🤖 | Read the hero image's `alt` | "Pulkit Sidhu" |
 | H-07 👀 | Mobile 390px | Photo stacks under the buttons, full width, face not cropped |
 | H-05 🤖 | Order of elements | Lede → supporting line → terminal block → buttons (terminal above the buttons). |
-| H-06 🤖 | Click the terminal block | Clipboard holds `curl https://pulkitsidhu.com/v1/profile.json`; response line shows `"copied": true`, then resets after about 2s. |
+| H-06 🤖 | Click the terminal block or its **Copy** button | Clipboard holds `curl https://pulkitsidhu.com/v1/profile.json`; response line shows `"copied": true`, then resets after about 2s. |
 | H-07 👀 | Open the page from `file://` in a browser that blocks the clipboard | Response line shows the `403` message instead of failing silently. |
 | H-08 🤖 | Click **Connect on LinkedIn** | Opens the LinkedIn profile in a new tab. |
 | H-09 🤖 | Click **Subscribe to the newsletter** | Scrolls to the signup box; email field gets focus. |
 | H-10 🤖 | Hero buttons | Only **Connect on LinkedIn** and **Subscribe to the newsletter**. No Résumé button (D23). |
+| H-11 👀 | Load the page, then scroll to Experience | Hero command types in, "···", then the hint types back. Each code panel types its `curl` request and streams the response the first time it scrolls into view, and never again. |
+| H-12 🤖 | Reduced motion on | Hero terminal and all code panels show their full text immediately, with no typing. |
+| H-13 🤖 | Click a panel's **Copy** while it is still typing | Clipboard holds the full `curl` command, not the partly typed one. |
 
 ## 4. Sidebar and navigation
 
