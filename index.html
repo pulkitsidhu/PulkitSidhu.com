@@ -72,6 +72,7 @@ code,.mono{font-family:var(--mono)}
 /* attribute list (Stripe-docs style) */
 .attrs{list-style:none;margin:1.5rem 0 0;padding:0;border-top:1px solid var(--rule)}
 .attrs li{padding:1.1rem 0;border-bottom:1px solid var(--rule)}
+#experience .attrs li:last-child{border-bottom:0}  /* the section rule below already closes the list */
 .attrs .k{font-family:var(--mono);font-size:.92rem;font-weight:500}
 .attrs .t{font-family:var(--mono);font-size:.78rem;color:var(--slate);margin-left:.5rem}
 .attrs .now{font-family:var(--mono);font-size:.72rem;color:var(--get);margin-left:.5rem}
@@ -228,7 +229,6 @@ dialog.modal::backdrop{background:rgba(19,32,58,.45)}
 .ask-form{display:flex;gap:.5rem;padding:.85rem 1.15rem;border-top:1px solid var(--rule)}
 .ask-form input{flex:1;font:inherit;border:1px solid var(--rule);border-radius:7px;padding:.5rem .75rem;color:var(--ink)}
 .ask-form input:focus{outline:2px solid var(--kesri);outline-offset:0;border-color:transparent}
-.ask-note{padding:0 1.15rem .9rem;font-size:.78rem;color:var(--slate);margin:0}
 .err{color:#A3302A;font-size:.85rem;padding:0 1.15rem .6rem;margin:0}
 
 .hero-top{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.25rem}
@@ -547,6 +547,7 @@ a.btn{text-decoration:none}
         <h2 id="cl-h">Changelog</h2>
         <p>This site is a product, so it ships like one.</p>
         <ol class="log" reversed>
+          <li><span class="h">v0.10.1</span><span class="d">2026-12-17</span><span class="m">Removed the prototype note from Ask Pulkit, and the extra divider under the last Experience role.</span></li>
           <li><span class="h">v0.10.0</span><span class="d">2026-12-17</span><span class="m">Phase 3: Working with me, a README for anyone who works with Pulkit.</span></li>
           <li><span class="h">v0.9.0</span><span class="d">2026-12-17</span><span class="m">Code panels now run like a live terminal: the request types in and the response streams back. The hero terminal has its own Copy button.</span></li>
           <li><span class="h">v0.8.5</span><span class="d">2026-12-17</span><span class="m">Removed the Résumé button from the hero.</span></li>
@@ -604,7 +605,6 @@ a.btn{text-decoration:none}
     <input id="ask-q" type="text" placeholder="How does he handle bad news?" autocomplete="off">
     <button class="btn primary" type="submit">Ask</button>
   </form>
-  <p class="ask-note">Prototype: matching runs in your browser. The live version uses Claude over the same sources.</p>
 </dialog>
 
 <script>
