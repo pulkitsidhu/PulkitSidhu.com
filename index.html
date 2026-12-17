@@ -318,6 +318,7 @@ a.btn{text-decoration:none}
       <li><a href="#experience"><span class="verb get">GET</span>Experience</a></li>
       <li><a href="#decisions"><span class="verb get">GET</span>Decisions</a></li>
       <li><a href="#writing"><span class="verb get">GET</span>Writing</a></li>
+      <li><a href="#readme"><span class="verb get">GET</span>Working with me</a></li>
     </ol>
   </nav>
 
@@ -498,6 +499,46 @@ a.btn{text-decoration:none}
       </div>
     </section>
 
+    <!-- README -->
+    <section class="ep wide" id="readme" aria-labelledby="rd-h">
+      <div>
+        <p class="route"><span class="verb get">GET</span>/README.md</p>
+        <h2 id="rd-h">Working with me</h2>
+        <p>A user manual for anyone who reports to me, works alongside me, or is thinking about it.</p>
+        <div class="file">
+          <div class="tabs"><span class="tab">README.md</span><span class="path">pulkitsidhu/working-with-pulkit</span></div>
+          <div class="md"><div class="ln" aria-hidden="true">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23<br>24<br>25<br>26</div>
+          <div class="tx">
+            <h3>Working with Pulkit</h3>
+            <p>I'm an engineer who ended up leading large organizations. I still read code, design reviews and incident timelines myself.</p>
+            <h4>How I make decisions</h4>
+            <ul>
+              <li>Reversible decisions get made fast, by whoever is closest to the work.</li>
+              <li>Irreversible ones get written down first: context, options, what we're giving up.</li>
+              <li>Disagree with me in writing, early. After we decide, we all commit.</li>
+            </ul>
+            <h4>1:1s</h4>
+            <ul>
+              <li>Your agenda, not mine. Bring the thing you're stuck on.</li>
+              <li>I'll ask what you'd do if I weren't in the room.</li>
+            </ul>
+            <h4>What I expect from senior leaders</h4>
+            <ul>
+              <li>Know your system well enough to draw it from memory.</li>
+              <li>Grow the people who will replace you.</li>
+              <li>Tell me the number before I find it.</li>
+            </ul>
+            <h4>Escalating to me</h4>
+            <ul>
+              <li>Bad news early beats good news late. I'll never punish the messenger.</li>
+              <li>Come with what happened, what it affects, and what you need from me.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+
     <!-- CHANGELOG -->
     <!-- Hidden until Phase 5 (Contact + Meta). Keep adding lines here. -->
     <section class="ep wide" id="changelog" aria-labelledby="cl-h" hidden>
@@ -506,6 +547,7 @@ a.btn{text-decoration:none}
         <h2 id="cl-h">Changelog</h2>
         <p>This site is a product, so it ships like one.</p>
         <ol class="log" reversed>
+          <li><span class="h">v0.10.0</span><span class="d">2026-12-17</span><span class="m">Phase 3: Working with me, a README for anyone who works with Pulkit.</span></li>
           <li><span class="h">v0.9.0</span><span class="d">2026-12-17</span><span class="m">Code panels now run like a live terminal: the request types in and the response streams back. The hero terminal has its own Copy button.</span></li>
           <li><span class="h">v0.8.5</span><span class="d">2026-12-17</span><span class="m">Removed the Résumé button from the hero.</span></li>
           <li><span class="h">v0.8.4</span><span class="d">2026-12-13</span><span class="m">Removed "View this site on GitHub" from the ⌘K menu.</span></li>
@@ -661,7 +703,7 @@ ask.addEventListener('click',e=>{ if(e.target===ask) ask.close(); });
 const pal=document.getElementById('pal'), pq=document.getElementById('pal-q'), pl=document.getElementById('pal-list');
 const go=id=>()=>document.getElementById(id).scrollIntoView();
 const CMDS=[
-  ['Profile','Jump to',go('profile')],['Experience','Jump to',go('experience')],['Decisions','Jump to',go('decisions')],['Writing','Jump to',go('writing')],
+  ['Profile','Jump to',go('profile')],['Experience','Jump to',go('experience')],['Decisions','Jump to',go('decisions')],['Writing','Jump to',go('writing')],['Working with me','Jump to',go('readme')],
   ['Ask Pulkit a question','Action',()=>setTimeout(openAsk,0)],
   ['Open LinkedIn profile','Action',()=>window.open('https://www.linkedin.com/in/pulkitsidhu/','_blank','noopener')],
   ['Subscribe to the newsletter','Action',()=>{document.getElementById('subscribe').scrollIntoView();setTimeout(()=>document.getElementById('sub-email').focus(),400);}],

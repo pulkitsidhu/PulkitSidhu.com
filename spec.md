@@ -123,7 +123,7 @@ Approved by Pulkit as his own on 2026-12-13, so the `draft copy` badge is remove
 - See §6 for publishing.
 
 ### 4.8 Working with me, `GET /README.md`
-Full-width file view: `README.md` tab, repo path `pulkitsidhu/working-with-pulkit`, line numbers, Markdown-style `#` and `##` markers. Sections: intro, How I make decisions, 1:1s, What I expect from senior leaders, Escalating to me. Marked **draft copy** until Pulkit rewrites it.
+Full-width file view: `README.md` tab, repo path `pulkitsidhu/working-with-pulkit`, line numbers, Markdown-style `#` and `##` markers. Sections: intro, How I make decisions, 1:1s, What I expect from senior leaders, Escalating to me. Approved by Pulkit as his own on 2026-12-17, so it has no `draft copy` badge.
 
 ### 4.9 Outside work, `GET /v1/outside_work`
 - Intro: New York, wife, two sons, camera, dilruba, Kirtan channel.
@@ -260,7 +260,7 @@ The site ships section by section, in this order:
 - [ ] Real email address
 - [ ] 6 street photos for the contact sheet
 - [x] Decisions approved by Pulkit (2026-12-13), badge removed
-- [ ] Rewrite Working with me in Pulkit's own words, then remove its `draft copy` badge
+- [x] Working with me approved by Pulkit (2026-12-17), no badge
 - [ ] Replace the 3 sample posts with real posts, or hide the list until the first post
 - [ ] Choose a newsletter provider (Buttondown or Kit)
 - [ ] Original high-resolution stage photo for a sharper `og.jpg`
