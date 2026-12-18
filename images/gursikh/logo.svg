@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-label="GurSikh">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8C765"/><stop offset="1" stop-color="#EE6A3C"/></linearGradient>
+<radialGradient id="d" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#A27D5E"/><stop offset="1" stop-color="#6B4A37"/></radialGradient>
+<clipPath id="c"><circle cx="250" cy="250" r="196"/></clipPath>
+<g id="p" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round"><path d="M214 58C214 34 236 30 250 10C264 30 286 34 286 58"/><path d="M250 56C236 46 238 34 250 28C262 34 264 46 250 56Z"/></g>
+<path id="t" d="M238 58L250 38L262 58Z" fill="#B3202C"/>
+</defs>
+<use href="#p" transform="rotate(0 250 250)"/><use href="#p" transform="rotate(22.5 250 250)"/><use href="#p" transform="rotate(45 250 250)"/><use href="#p" transform="rotate(67.5 250 250)"/><use href="#p" transform="rotate(90 250 250)"/><use href="#p" transform="rotate(112.5 250 250)"/><use href="#p" transform="rotate(135 250 250)"/><use href="#p" transform="rotate(157.5 250 250)"/><use href="#p" transform="rotate(180 250 250)"/><use href="#p" transform="rotate(202.5 250 250)"/><use href="#p" transform="rotate(225 250 250)"/><use href="#p" transform="rotate(247.5 250 250)"/><use href="#p" transform="rotate(270 250 250)"/><use href="#p" transform="rotate(292.5 250 250)"/><use href="#p" transform="rotate(315 250 250)"/><use href="#p" transform="rotate(337.5 250 250)"/><use href="#t" transform="rotate(11.25 250 250)"/><use href="#t" transform="rotate(33.75 250 250)"/><use href="#t" transform="rotate(56.25 250 250)"/><use href="#t" transform="rotate(78.75 250 250)"/><use href="#t" transform="rotate(101.25 250 250)"/><use href="#t" transform="rotate(123.75 250 250)"/><use href="#t" transform="rotate(146.25 250 250)"/><use href="#t" transform="rotate(168.75 250 250)"/><use href="#t" transform="rotate(191.25 250 250)"/><use href="#t" transform="rotate(213.75 250 250)"/><use href="#t" transform="rotate(236.25 250 250)"/><use href="#t" transform="rotate(258.75 250 250)"/><use href="#t" transform="rotate(281.25 250 250)"/><use href="#t" transform="rotate(303.75 250 250)"/><use href="#t" transform="rotate(326.25 250 250)"/><use href="#t" transform="rotate(348.75 250 250)"/>
+<circle cx="250" cy="250" r="196" fill="url(#d)"/>
+<g clip-path="url(#c)">
+<g fill="none" stroke="#E7B56A" stroke-width="3" opacity=".5"><ellipse cx="250" cy="250" rx="70" ry="196"/><ellipse cx="250" cy="250" rx="140" ry="196"/><path d="M250 54V446M54 250H446M78 160Q250 120 422 160M78 340Q250 380 422 340"/></g>
+<g fill="none" stroke="#F8C765" stroke-width="5"><path d="M92 272Q94.0 227.0 112 190"/><path d="M112 190Q121.0 141.0 150 112"/><path d="M150 112Q194.0 79.0 250 78"/><path d="M250 78Q306.0 79.0 350 112"/><path d="M350 112Q379.0 141.0 388 190"/><path d="M388 190Q406.0 227.0 408 272"/></g><g fill="#F8C765" stroke="#6B4A37" stroke-width="3"><circle cx="112" cy="190" r="10"/><circle cx="150" cy="112" r="10"/><circle cx="250" cy="78" r="10"/><circle cx="350" cy="112" r="10"/><circle cx="388" cy="190" r="10"/><circle cx="92" cy="272" r="10"/><circle cx="408" cy="272" r="10"/></g>
+<!-- shoulders and robe -->
+<path d="M92 460C96 374 160 338 250 338C340 338 404 374 408 460Z" fill="#F4ECDD" stroke="#4A3226" stroke-width="4"/>
+<path d="M172 350C190 400 222 440 244 460M328 350C310 400 278 440 256 460" fill="none" stroke="#B3202C" stroke-width="16"/>
+<!-- face and ears -->
+<ellipse cx="184" cy="262" rx="11" ry="19" fill="#C98F63"/><ellipse cx="316" cy="262" rx="11" ry="19" fill="#C98F63"/>
+<path d="M186 180H314V280C314 326 284 350 250 350C216 350 186 326 186 280Z" fill="#DDA577"/>
+<!-- beard and moustache -->
+<path d="M184 250C190 284 208 292 228 288C242 284 258 284 272 288C292 292 310 284 316 250C326 320 304 398 250 404C196 398 174 320 184 250Z" fill="#1F1714"/>
+<path d="M250 284C236 276 216 280 204 296C222 302 240 300 250 292C260 300 278 302 296 296C284 280 264 276 250 284Z" fill="#1F1714" stroke="#DDA577" stroke-width="2"/>
+<path d="M236 308Q250 316 264 308" fill="none" stroke="#B5684F" stroke-width="5" stroke-linecap="round"/>
+<!-- eyes, brows, nose -->
+<g fill="none" stroke="#1F1714" stroke-linecap="round"><path d="M204 232Q220 223 235 232M265 232Q280 223 296 232" stroke-width="6"/><path d="M208 248Q220 240 233 248M267 248Q280 240 292 248" stroke-width="4"/></g>
+<circle cx="221" cy="248" r="5" fill="#1F1714"/><circle cx="279" cy="248" r="5" fill="#1F1714"/>
+<path d="M250 240C250 256 242 264 244 270Q250 275 257 270" fill="none" stroke="#A86E48" stroke-width="4" stroke-linecap="round"/>
+<!-- turban -->
+<path d="M172 232C150 168 188 108 250 108C312 108 350 168 328 232C308 214 278 198 250 182C222 198 192 214 172 232Z" fill="#D9572B" stroke="#7E2416" stroke-width="4" stroke-linejoin="round"/>
+<g fill="none" stroke="#7E2416" stroke-width="4" stroke-linecap="round"><path d="M250 182C216 190 184 206 168 216M250 162C214 168 180 186 164 198M250 142C218 144 184 162 168 176M250 124C226 126 198 136 182 152"/><path d="M250 182C284 190 316 206 332 216M250 162C286 168 320 186 336 198M250 142C282 144 316 162 332 176M250 124C274 126 302 136 318 152"/></g>
+<path d="M226 198L250 182L274 198Q250 190 226 198Z" fill="#F4ECDD"/>
+</g>
+<circle cx="250" cy="250" r="196" fill="none" stroke="#B3202C" stroke-width="5"/>
+</svg>

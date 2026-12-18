@@ -19,7 +19,7 @@ Legend: 🤖 = should be automated in CI (Playwright or shell). 👀 = manual ch
 | ID | Steps | Expected |
 |---|---|---|
 | S-01 🤖 | Load `/` | No console errors. Title is "Pulkit Sidhu \| API reference". |
-| S-02 🤖 | `grep -riE "j[a]y" dist/` (or the repo, excluding `archive/`). The pattern is written as `j[a]y` so this file never contains the nickname itself. | No matches. |
+| S-02 🤖 | `grep -riIE "j[a]y" dist/` (or the repo, excluding `archive/`). `-I` skips images, where the letters can occur by chance. The pattern is written as `j[a]y` so this file never contains the nickname itself. | No matches. |
 | S-03 🤖 | `curl -s $BASE/v1/profile.json \| jq .name` | `"Pulkit Sidhu"` |
 | S-04 👀 | Scroll the whole page on desktop and mobile | Every section renders; nothing overlaps or overflows sideways. |
 | S-05 🤖 | Check the README section (`#readme .md .tx`) | Text wraps onto multiple lines (regression test for the v0.6 CSS class collision). |
@@ -32,7 +32,7 @@ Legend: 🤖 = should be automated in CI (Playwright or shell). 👀 = manual ch
 |---|---|---|
 | C-01 🤖 | Search all built files for the nickname (pattern `j[a]y`, case-insensitive) | None, including meta tags, JSON, `llms.txt` and the RSS feed. |
 | C-02 👀 | Compare every number on the page with spec.md §2 "Approved facts" | Every claim is listed there. |
-| C-03 🤖 | Search for `draft copy` badges | None on the page: Decisions and Working with me were approved by Pulkit. Exception: Outside work (Phase 4) shows one until he approves it. Any new Claude-written section keeps its badge until he approves it. |
+| C-03 🤖 | Search for `draft copy` badges | None on the page: Decisions, Working with me and Outside work were approved by Pulkit. Any new Claude-written section keeps its badge until he approves it. |
 | C-04 🤖 | Search for `your-handle`, `hello@pulkitsidhu.com` placeholder, `TODO` | Before launch: list them. At launch: none left. |
 | C-05 👀 | Read Decisions and all posts | No confidential or internal Capital One details. |
 | C-06 🤖 | Count `<img` in the hero; search for a `#speaking` section | Exactly one: the headshot. No Speaking section (spec D11, D20). |
@@ -166,10 +166,12 @@ Use a test post on a branch. **For the LinkedIn steps, use a test LinkedIn app, 
 
 | ID | Steps | Expected |
 |---|---|---|
-| O-01 🤖 | Contact sheet (once the photos are added) | 6 frames on a dark strip with orange numbers 1–6 and "STREET NYC". |
-| O-02 🤖 | Click a frame; click again or press Esc | Opens full size; closes. |
-| O-03 🤖 | Every photo `<img>` | Has descriptive `alt` text, and `loading="lazy"`. |
-| O-04 🤖 | Weekend-build cards | All three link to real URLs (no `#` at launch). |
+| O-01 🤖 | Watch the photo stream for 15s | Four photos, always one wide and three tall, with the wide one in a different spot each round (mobile: above or below). All four change about every 7s, in random order. Within each shape, no repeats until all have been shown; never the same photo twice at once. |
+| O-02 🤖 | Click any photo; click again or press Esc | Opens full size; closes. The rotation waits while it is open. |
+| O-03 🤖 | Every entry in `/v1/photos.json` | Image returns 200, has `alt` text and carries no camera metadata. |
+| O-05 🤖 | **Pause**, then **Next**, then **Play** | Stops; moves on to four new photos; resumes. |
+| O-06 🤖 | Reduced motion on | Starts paused; **Next** swaps with no tile effect. |
+| O-04 🤖 | Weekend-build cards | SikhTunes opens its YouTube channel; GurSikh says "Coming soon." with no link until gursikh.com is live. |
 
 ## 12. Contact and footer
 

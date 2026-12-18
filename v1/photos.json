@@ -1,0 +1,214 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "capitol_behind_iron",
+      "url": "/images/photos/capitol-behind-iron.webp",
+      "thumb_url": "/images/photos/thumb/capitol-behind-iron.webp",
+      "width": 1066,
+      "height": 1600,
+      "alt": "The U.S. Capitol dome seen past a dark, out-of-focus iron lamp post"
+    },
+    {
+      "id": "marble_and_carved_doors",
+      "url": "/images/photos/marble-and-carved-doors.webp",
+      "thumb_url": "/images/photos/thumb/marble-and-carved-doors.webp",
+      "width": 1067,
+      "height": 1600,
+      "alt": "Carved wooden doors set in inscribed marble arches"
+    },
+    {
+      "id": "clock_tower_haze",
+      "url": "/images/photos/clock-tower-haze.webp",
+      "thumb_url": "/images/photos/thumb/clock-tower-haze.webp",
+      "width": 1067,
+      "height": 1600,
+      "alt": "White clock tower with a gold dome reflected in still water on a hazy day"
+    },
+    {
+      "id": "clock_tower_courtyard",
+      "url": "/images/photos/clock-tower-courtyard.webp",
+      "thumb_url": "/images/photos/thumb/clock-tower-courtyard.webp",
+      "width": 1067,
+      "height": 1600,
+      "alt": "White clock tower above a marble courtyard, with a man resting on a bench under a tree"
+    },
+    {
+      "id": "clock_tower_night",
+      "url": "/images/photos/clock-tower-night.webp",
+      "thumb_url": "/images/photos/thumb/clock-tower-night.webp",
+      "width": 1067,
+      "height": 1600,
+      "alt": "Clock tower lit up at night, its lights rippling across the water"
+    },
+    {
+      "id": "night_walk",
+      "url": "/images/photos/night-walk.webp",
+      "thumb_url": "/images/photos/thumb/night-walk.webp",
+      "width": 1067,
+      "height": 1600,
+      "alt": "Silhouettes walking past a lit marble colonnade at night"
+    },
+    {
+      "id": "golden_temple_far",
+      "url": "/images/photos/golden-temple-far.webp",
+      "thumb_url": "/images/photos/thumb/golden-temple-far.webp",
+      "width": 1066,
+      "height": 1600,
+      "alt": "The Golden Temple glowing small against a black sky and its reflection"
+    },
+    {
+      "id": "golden_temple_wide",
+      "url": "/images/photos/golden-temple-wide.webp",
+      "thumb_url": "/images/photos/thumb/golden-temple-wide.webp",
+      "width": 1600,
+      "height": 1066,
+      "alt": "The Golden Temple at night, centered over its reflection in the water"
+    },
+    {
+      "id": "tower_lit",
+      "url": "/images/photos/tower-lit.webp",
+      "thumb_url": "/images/photos/thumb/tower-lit.webp",
+      "width": 1067,
+      "height": 1600,
+      "alt": "An octagonal tower lit orange and blue against a black sky"
+    },
+    {
+      "id": "tower_from_below",
+      "url": "/images/photos/tower-from-below.webp",
+      "thumb_url": "/images/photos/thumb/tower-from-below.webp",
+      "width": 1067,
+      "height": 1600,
+      "alt": "A lit tower seen from below, rising out of the dark"
+    },
+    {
+      "id": "golden_temple_panorama",
+      "url": "/images/photos/golden-temple-panorama.webp",
+      "thumb_url": "/images/photos/thumb/golden-temple-panorama.webp",
+      "width": 1600,
+      "height": 1066,
+      "alt": "The Golden Temple and the buildings around it, lit across the water at night"
+    },
+    {
+      "id": "door_number_5",
+      "url": "/images/photos/door-number-5.webp",
+      "thumb_url": "/images/photos/thumb/door-number-5.webp",
+      "width": 1067,
+      "height": 1600,
+      "alt": "A weathered wooden door marked 5 in a scalloped pink plaster arch"
+    },
+    {
+      "id": "old_lock",
+      "url": "/images/photos/old-lock.webp",
+      "thumb_url": "/images/photos/thumb/old-lock.webp",
+      "width": 908,
+      "height": 1600,
+      "alt": "Close-up of an old iron bolt on a peeling wooden door"
+    },
+    {
+      "id": "brick_window",
+      "url": "/images/photos/brick-window.webp",
+      "thumb_url": "/images/photos/thumb/brick-window.webp",
+      "width": 1067,
+      "height": 1600,
+      "alt": "Light coming through a small window in a tall brick wall"
+    },
+    {
+      "id": "brick_hall",
+      "url": "/images/photos/brick-hall.webp",
+      "thumb_url": "/images/photos/thumb/brick-hall.webp",
+      "width": 1067,
+      "height": 1600,
+      "alt": "A dark brick hall leading to a bright doorway"
+    },
+    {
+      "id": "brick_arches",
+      "url": "/images/photos/brick-arches.webp",
+      "thumb_url": "/images/photos/thumb/brick-arches.webp",
+      "width": 1600,
+      "height": 1067,
+      "alt": "Scalloped brick arches framing a long hall with a bright doorway"
+    },
+    {
+      "id": "golden_temple_towers",
+      "url": "/images/photos/golden-temple-towers.webp",
+      "thumb_url": "/images/photos/thumb/golden-temple-towers.webp",
+      "width": 1600,
+      "height": 1067,
+      "alt": "The Golden Temple and two lit towers at night across the water"
+    },
+    {
+      "id": "golden_temple_reflection",
+      "url": "/images/photos/golden-temple-reflection.webp",
+      "thumb_url": "/images/photos/thumb/golden-temple-reflection.webp",
+      "width": 1600,
+      "height": 1065,
+      "alt": "The Golden Temple at night with a long gold reflection"
+    },
+    {
+      "id": "two_towers",
+      "url": "/images/photos/two-towers.webp",
+      "thumb_url": "/images/photos/thumb/two-towers.webp",
+      "width": 1065,
+      "height": 1600,
+      "alt": "Two lit towers and a white gateway reflected in colored light"
+    },
+    {
+      "id": "lights_on_water",
+      "url": "/images/photos/lights-on-water.webp",
+      "thumb_url": "/images/photos/thumb/lights-on-water.webp",
+      "width": 1066,
+      "height": 1600,
+      "alt": "Lit domes and two flag poles at night, with colors streaked across the water"
+    },
+    {
+      "id": "golden_temple_dark",
+      "url": "/images/photos/golden-temple-dark.webp",
+      "thumb_url": "/images/photos/thumb/golden-temple-dark.webp",
+      "width": 1066,
+      "height": 1600,
+      "alt": "The Golden Temple at night, surrounded by black sky and water"
+    },
+    {
+      "id": "painted_warrior",
+      "url": "/images/photos/painted-warrior.webp",
+      "thumb_url": "/images/photos/thumb/painted-warrior.webp",
+      "width": 1067,
+      "height": 1600,
+      "alt": "An old wall painting of a Sikh warrior beside a floral column and a checkered floor"
+    },
+    {
+      "id": "white_shrine",
+      "url": "/images/photos/white-shrine.webp",
+      "thumb_url": "/images/photos/thumb/white-shrine.webp",
+      "width": 1067,
+      "height": 1600,
+      "alt": "A white domed shrine above a patterned marble floor"
+    },
+    {
+      "id": "shrine_through_gate",
+      "url": "/images/photos/shrine-through-gate.webp",
+      "thumb_url": "/images/photos/thumb/shrine-through-gate.webp",
+      "width": 1600,
+      "height": 1067,
+      "alt": "A white domed shrine framed by the circle of a metal gate"
+    },
+    {
+      "id": "gilded_arches",
+      "url": "/images/photos/gilded-arches.webp",
+      "thumb_url": "/images/photos/thumb/gilded-arches.webp",
+      "width": 1600,
+      "height": 1067,
+      "alt": "Gilded, painted ceilings and chandeliers behind white arches"
+    },
+    {
+      "id": "gilded_ceiling",
+      "url": "/images/photos/gilded-ceiling.webp",
+      "thumb_url": "/images/photos/thumb/gilded-ceiling.webp",
+      "width": 1600,
+      "height": 1067,
+      "alt": "A gilded ceiling covered in floral patterns, seen from below"
+    }
+  ],
+  "has_more": false
+}

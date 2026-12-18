@@ -6,13 +6,12 @@
     "sons": 2
   },
   "photography": {
-    "style": "street"
+    "photos": "/v1/photos.json"
   },
   "instrument": "dilruba",
   "youtube": "Sikh Kirtan and Katha",
   "side_projects": [
     "sikhtunes",
-    "nihang_singh_armory",
-    "virsa"
+    "gursikh"
   ]
 }

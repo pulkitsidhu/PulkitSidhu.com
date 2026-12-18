@@ -105,23 +105,42 @@ code,.mono{font-family:var(--mono)}
 .posts .meta a{font-weight:400;font-size:inherit;text-decoration:underline;text-decoration-color:var(--kesri)}
 .sample{font-family:var(--mono);font-size:.72rem;color:var(--kesri-ink);border:1px dashed var(--kesri);border-radius:4px;padding:.05rem .4rem;margin-left:.4rem;vertical-align:middle}
 
-/* contact sheet */
-.sheet{margin-top:1.5rem;background:#1A1A1A;border-radius:6px;padding:.9rem .9rem .5rem}
-.sheet .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
-.frame{aspect-ratio:3/2;background:#2B2B2B;border:1px solid #3A3A3A;display:grid;place-items:center;color:#8A8A8A;font-family:var(--mono);font-size:.7rem;cursor:zoom-in;padding:0}
-.frame:hover{border-color:var(--kesri)}
-.sheet .edge{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.66rem;color:#E0A64A;padding:.45rem .1rem 0;letter-spacing:.05em}
+/* photo stream: one wide and three tall photos decode tile by tile (spec D25) */
+.shots{margin:2rem 0 0}
+.shots .ok{background:var(--get);color:#fff;padding:.1rem .5rem;border-radius:4px;font-weight:700}
+.shots .pv{color:var(--code-num);font-weight:700}
+.shots .strip{position:relative;display:flex;gap:.6rem;padding:.9rem}
+.strip canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.strip.on img{opacity:0}
+.shots .shot{display:block;flex:1 1 0;min-width:0;padding:0;border:0;border-radius:0;background:none;color:var(--code-dim);font:inherit;font-size:.7rem;text-align:left;cursor:zoom-in}
+.shot .pic{position:relative;display:block;aspect-ratio:2/3;background:#0B1222;overflow:hidden}
+.shots .shot.wide{flex-grow:2.25}
+.shot.wide .pic{aspect-ratio:3/2}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot .cap{display:block;margin-top:.4rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--code-str)}
+.shot:hover .cap{text-decoration:underline}
+.shots .bar-t{height:3px;background:#22324F}
+.shots .bar-t i{display:block;height:100%;background:var(--kesri);transform:scaleX(0);transform-origin:left}
+.shots figcaption{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem .9rem;color:var(--code-dim);font-size:.75rem}
+.shots .ctl{display:flex;gap:.4rem;flex:none}
+.shots .ctl button{min-width:3.6rem}
+@media (max-width:820px){
+  .shots .strip{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:dense}
+  .shot.wide{grid-column:1/-1}
+}
 .builds{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.75rem;margin-top:1.5rem}
 .build{border:1px solid var(--rule);border-radius:8px;padding:.9rem 1rem;background:#fff;text-decoration:none;display:block}
 .builds-h{margin:2.5rem 0 0;font-size:1.15rem}
 a.build:hover{border-color:var(--kesri);color:var(--ink)}
 .build strong{display:block;font-size:1rem}
+.build strong.with-logo{display:flex;align-items:center;gap:.6rem}
+.with-logo img{flex:none;width:44px;height:44px}
 .build span{font-size:.88rem;color:var(--slate);line-height:1.45;display:block;margin-top:.2rem}
 
 /* lightbox */
 dialog{border:0;padding:0;background:transparent;max-width:min(90vw,1100px)}
 dialog::backdrop{background:rgba(10,16,30,.85)}
-dialog .ph{width:min(90vw,1100px);aspect-ratio:3/2;background:#2B2B2B;display:grid;place-items:center;color:#aaa;font-family:var(--mono)}
+#lb img{display:block;max-width:min(90vw,1100px);max-height:90vh;width:auto;height:auto;cursor:zoom-out}
 
 footer{padding:2.5rem 3rem 4rem;color:var(--slate);font-size:.9rem;font-family:var(--mono)}
 
@@ -541,36 +560,29 @@ a.btn{text-decoration:none}
     </section>
 
     <!-- OUTSIDE WORK -->
-    <!-- The contact sheet (spec 4.9) goes between the intro and the builds once the 6 street photos exist. -->
-    <section class="ep" id="life" aria-labelledby="life-h">
+    <section class="ep wide" id="life" aria-labelledby="life-h">
       <div>
         <p class="route"><span class="verb get">GET</span>/v1/outside_work</p>
-        <h2 id="life-h">Outside work<span class="draft">draft copy</span></h2>
-        <p>I live in New York with my wife and our two sons. When I'm not at work I'm usually out with a camera, playing the dilruba, or recording Kirtan for our YouTube channel.</p>
+        <h2 id="life-h">Outside work</h2>
+        <p>I live in New York with my wife and our two sons. When I'm not at work I'm usually out with a camera, playing the dilruba instrument, or working on my next build!</p>
+        <figure class="code shots" id="shots" aria-label="Photos I've taken">
+          <header><span><span class="pv">GET</span> /v1/photos.json</span><span class="ok">200 OK</span></header>
+          <div class="strip">
+            <button class="shot wide" type="button" title="View full size"><span class="pic"><img src="images/photos/thumb/golden-temple-reflection.webp" data-full="images/photos/golden-temple-reflection.webp" alt="The Golden Temple at night with a long gold reflection" loading="lazy"></span><span class="cap" aria-hidden="true">golden_temple_reflection</span></button>
+            <button class="shot" type="button" title="View full size"><span class="pic"><img src="images/photos/thumb/old-lock.webp" data-full="images/photos/old-lock.webp" alt="Close-up of an old iron bolt on a peeling wooden door" loading="lazy"></span><span class="cap" aria-hidden="true">old_lock</span></button>
+            <button class="shot" type="button" title="View full size"><span class="pic"><img src="images/photos/thumb/clock-tower-haze.webp" data-full="images/photos/clock-tower-haze.webp" alt="White clock tower with a gold dome reflected in still water on a hazy day" loading="lazy"></span><span class="cap" aria-hidden="true">clock_tower_haze</span></button>
+            <button class="shot" type="button" title="View full size"><span class="pic"><img src="images/photos/thumb/painted-warrior.webp" data-full="images/photos/painted-warrior.webp" alt="An old wall painting of a Sikh warrior beside a floral column and a checkered floor" loading="lazy"></span><span class="cap" aria-hidden="true">painted_warrior</span></button>
+            <canvas id="shot-cv" aria-hidden="true"></canvas>
+          </div>
+          <div class="bar-t" aria-hidden="true"><i id="shot-bar"></i></div>
+          <figcaption><span aria-hidden="true"><span class="k1">"next_in"</span>: <span class="n1" id="shot-next">null</span></span>
+            <span class="ctl"><button type="button" id="shot-play">Pause</button><button type="button" id="shot-skip">Next</button></span></figcaption>
+        </figure>
         <h3 class="builds-h">Things I build on weekends</h3>
         <div class="builds">
-          <div class="build"><strong>SikhTunes</strong><span>An agent that posts a Kirtan video to WhatsApp every day, on GitHub Actions.</span></div>
-          <a class="build" href="https://nihangsingh.com" rel="noopener" target="_blank"><strong>Nihang Singh Armory</strong><span>A showcase for an antique Sikh sword collection.</span></a>
-          <a class="build" href="https://virsa.com" rel="noopener" target="_blank"><strong>VIRSA</strong><span>A Punjabi streetwear label. Coming soon.</span></a>
+          <a class="build" href="https://www.youtube.com/@sikh-tunes" rel="noopener" target="_blank"><strong class="with-logo"><img src="images/sikhtunes/logo.webp" alt="" width="44" height="44" loading="lazy">SikhTunes</strong><span>A YouTube channel I run to share Sikh devotional music with listeners worldwide.</span></a>
+          <div class="build"><strong class="with-logo"><img src="images/gursikh/logo.svg" alt="" width="44" height="44" loading="lazy">GurSikh</strong><span>A mobile and web platform to connect Sikhs worldwide. Coming soon.</span></div>
         </div>
-      </div>
-      <div class="code" aria-label="Outside work endpoint">
-        <header><span>Request</span><button type="button" data-copy="r5">Copy</button></header>
-        <pre class="req" id="r5">curl https://pulkitsidhu.com/v1/outside_work.json</pre>
-        <header><span>Response 200</span></header>
-<pre>{
-  <span class="k1">"object"</span>: <span class="s1">"human"</span>,
-  <span class="k1">"home"</span>: <span class="s1">"New York"</span>,
-  <span class="k1">"family"</span>: { <span class="k1">"partner"</span>: <span class="n1">1</span>, <span class="k1">"sons"</span>: <span class="n1">2</span> },
-  <span class="k1">"photography"</span>: { <span class="k1">"style"</span>: <span class="s1">"street"</span> },
-  <span class="k1">"instrument"</span>: <span class="s1">"dilruba"</span>,
-  <span class="k1">"youtube"</span>: <span class="s1">"Sikh Kirtan and Katha"</span>,
-  <span class="k1">"side_projects"</span>: [
-    <span class="s1">"sikhtunes"</span>,
-    <span class="s1">"nihang_singh_armory"</span>,
-    <span class="s1">"virsa"</span>
-  ]
-}</pre>
       </div>
     </section>
 
@@ -582,7 +594,7 @@ a.btn{text-decoration:none}
         <h2 id="cl-h">Changelog</h2>
         <p>This site is a product, so it ships like one.</p>
         <ol class="log" reversed>
-          <li><span class="h">v0.11.0</span><span class="d">2026-12-18</span><span class="m">Phase 4: Outside work, with weekend projects and a new /v1/outside_work.json endpoint.</span></li>
+          <li><span class="h">v0.11.0</span><span class="d">2026-12-18</span><span class="m">Phase 4: Outside work, with weekend projects, a photo stream that decodes four new pictures every 7 seconds, and two new endpoints: /v1/outside_work.json and /v1/photos.json.</span></li>
           <li><span class="h">v0.10.1</span><span class="d">2026-12-17</span><span class="m">Removed the prototype note from Ask Pulkit, and the extra divider under the last Experience role.</span></li>
           <li><span class="h">v0.10.0</span><span class="d">2026-12-17</span><span class="m">Phase 3: Working with me, a README for anyone who works with Pulkit.</span></li>
           <li><span class="h">v0.9.0</span><span class="d">2026-12-17</span><span class="m">Code panels now run like a live terminal: the request types in and the response streams back. The hero terminal has its own Copy button.</span></li>
@@ -613,6 +625,9 @@ a.btn{text-decoration:none}
 </div>
 
 <button class="fab" type="button" id="fab-ask" aria-label="Ask Pulkit"><span class="dot" aria-hidden="true">?</span><span class="lbl">Ask Pulkit</span></button>
+
+<!-- photo, full size -->
+<dialog id="lb" aria-label="Photo, full size"><img id="lb-img" alt=""></dialog>
 
 <!-- command palette -->
 <dialog class="modal" id="pal" aria-label="Command menu">
@@ -881,6 +896,137 @@ if(live && 'IntersectionObserver' in window){
   panels.forEach(c=>pio.observe(c));
 }
 
+
+// ---------- Photo stream (spec D25): every 7s, four random photos in a random arrangement decode tile by tile ----------
+(function(){
+  const $=id=>document.getElementById(id), EVERY=7000, DECODE=1800, TILE=17;
+  const box=$('shots'), strip=box.querySelector('.strip'), cv=$('shot-cv'), ctx=cv.getContext('2d'), small=matchMedia('(max-width:820px)'), bar=$('shot-bar'), nextEl=$('shot-next'), play=$('shot-play'), skip=$('shot-skip'), lb=$('lb'), lbImg=$('lb-img');
+  const layer=(w,h)=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; return c; };
+  let paused=!live, inView=false, busy=false, ready=false, elapsed=0, last=0, raf=0, upcoming=null, spot=0, face=null;
+
+  // A shuffled deck: every photo is dealt once before any repeats
+  function deck(all){
+    let bag=[], shown=[];
+    return n=>{
+      const hand=[];
+      while(hand.length<n){
+        if(!bag.length){
+          bag=[...all]; for(let i=bag.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [bag[i],bag[j]]=[bag[j],bag[i]]; }
+          const recent=p=>shown.includes(p)||hand.includes(p);
+          bag=[...bag.filter(recent),...bag.filter(p=>!recent(p))];   // just-shown photos go to the bottom
+        }
+        hand.push(bag.pop());
+      }
+      return shown=hand;
+    };
+  }
+  const slots=[...box.querySelectorAll('.shot')].map(el=>({el,wide:el.classList.contains('wide'),img:el.querySelector('img'),cap:el.querySelector('.cap'),box:el.querySelector('.pic'),pic:null}));
+  const tall=slots.filter(s=>!s.wide), wides=slots.filter(s=>s.wide);
+  let dealTall, dealWide;
+
+  async function load(){
+    const t=dealTall(tall.length), w=dealWide(wides.length);
+    return Promise.all(slots.map(async s=>{
+      const p=s.wide?w[wides.indexOf(s)]:t[tall.indexOf(s)], pic=new Image(); pic.src=p.thumb_url.slice(1);
+      try{ await pic.decode(); return {p,pic}; }catch{ return null; }   // a failed photo leaves the old one up
+    }));
+  }
+  // Move the wide photo to a new random spot among the three tall ones (on phones: above or below them)
+  function arrange(){
+    const spots=(small.matches?[0,3]:[0,1,2,3]).filter(n=>n!==spot), w=wides[0].el, held=document.activeElement===w;
+    spot=spots[Math.random()*spots.length|0];
+    strip.insertBefore(w,spot<tall.length?tall[spot].el:cv);
+    if(held) w.focus({preventScroll:true});
+  }
+  // The whole strip as one finished picture
+  function compose(){
+    const c=layer(cv.width,cv.height), x=c.getContext('2d'), o=strip.getBoundingClientRect(), d=cv.width/o.width;
+    x.imageSmoothingQuality='high';
+    slots.forEach(s=>{
+      if(!s.pic) return;
+      const b=s.box.getBoundingClientRect(), X=(b.left-o.left)*d, Y=(b.top-o.top)*d, W=b.width*d, H=b.height*d;
+      const w=s.pic.naturalWidth, h=s.pic.naturalHeight, k=Math.max(W/w,H/h);
+      x.drawImage(s.pic,(w-W/k)/2,(h-H/k)/2,W/k,H/k,X,Y,W,H);
+    });
+    return c;
+  }
+  function show(c){ ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(c,0,0); }
+  function size(){
+    const d=Math.min(devicePixelRatio||1,2), o=strip.getBoundingClientRect(), W=Math.round(o.width*d), H=Math.round(o.height*d);
+    if(!W||!H||(W===cv.width&&H===cv.height)) return;
+    cv.width=W; cv.height=H;
+    if(face){ face=compose(); show(face); }
+  }
+  // Old strip -> scattered pixel blocks of the new one -> new strip, sweeping left to right
+  function decode(){
+    if(!live){ show(face); return Promise.resolve(); }
+    const to=face, W=cv.width, H=cv.height, d=W/strip.clientWidth, cols=Math.round(W/d/TILE), rows=Math.round(H/d/TILE);
+    const tiny=layer(cols,rows), mosaic=layer(W,H), m=mosaic.getContext('2d');
+    tiny.getContext('2d').drawImage(to,0,0,cols,rows); m.imageSmoothingEnabled=false; m.drawImage(tiny,0,0,W,H);
+    const at=Array.from({length:cols*rows},(_,i)=>{ const a=(i%cols)/cols*.45+Math.random()*.25; return [a,a+.12+Math.random()*(.88-a)]; });
+    const stage=new Uint8Array(cols*rows);              // 0 old photo, 1 pixel block, 2 new photo
+    return new Promise(done=>{
+      const t0=performance.now();
+      (function f(){
+        if(cv.width!==W||cv.height!==H) return done();    // resized mid-decode: size() already drew it
+        const t=(performance.now()-t0)/DECODE;
+        at.forEach(([a,b],i)=>{
+          const n=t>=b?2:t>=a?1:0; if(n===stage[i]) return; stage[i]=n;
+          const c=i%cols, r=i/cols|0, x=Math.round(c*W/cols), y=Math.round(r*H/rows), w=Math.round((c+1)*W/cols)-x, h=Math.round((r+1)*H/rows)-y;
+          ctx.clearRect(x,y,w,h); ctx.drawImage(n===2?to:mosaic,x,y,w,h,x,y,w,h);
+        });
+        if(t<1) requestAnimationFrame(f); else { show(face); done(); }
+      })();
+    });
+  }
+  async function advance(){
+    if(busy||!ready) return; busy=true;
+    const got=await (upcoming||load());
+    elapsed=0; last=performance.now();
+    slots.forEach((s,i)=>{
+      if(!got[i]) return;
+      const {p,pic}=got[i];
+      s.pic=pic; s.img.src=pic.src; s.img.alt=p.alt; s.img.dataset.full=p.url.slice(1); s.cap.textContent=p.id;
+    });
+    arrange(); size(); face=compose(); strip.classList.add('on');
+    await decode();
+    upcoming=load();                                  // fetch the next four ahead of time
+    busy=false;
+  }
+  function paint(){
+    bar.style.transform=`scaleX(${Math.min(elapsed/EVERY,1)})`;
+    const t=paused?'null':`"${Math.max(0,Math.ceil((EVERY-elapsed)/1000))}s"`;
+    if(nextEl.textContent!==t) nextEl.textContent=t;
+    play.textContent=paused?'Play':'Pause';
+  }
+  // The clock only runs while the photos are on screen, not paused and not open full size
+  function clock(now){
+    raf=0; if(paused||!inView||document.hidden||lb.open) return;
+    elapsed+=Math.max(0,now-last); last=now;
+    if(elapsed>=EVERY&&!busy) advance();
+    paint(); raf=requestAnimationFrame(clock);
+  }
+  const start=()=>{ if(!raf&&ready){ last=performance.now(); raf=requestAnimationFrame(clock); } };
+  play.addEventListener('click',()=>{ paused=!paused; paint(); start(); });
+  skip.addEventListener('click',()=>advance().then(paint));
+  slots.forEach(s=>s.el.addEventListener('click',()=>{ lbImg.src=s.img.dataset.full; lbImg.alt=s.img.alt; lb.showModal(); }));
+  lb.addEventListener('click',()=>lb.close());
+  lb.addEventListener('close',()=>{ lbImg.removeAttribute('src'); start(); });
+  document.addEventListener('visibilitychange',start);
+  new IntersectionObserver(es=>{ inView=es[es.length-1].isIntersecting; start(); },{threshold:.2}).observe(box);
+  // Nothing downloads until the visitor gets close. If the list fails to load, the four photos in the HTML stay up.
+  const near=new IntersectionObserver(async es=>{
+    if(!es.some(e=>e.isIntersecting)) return; near.disconnect();
+    try{
+      const r=await fetch('v1/photos.json'); if(!r.ok) throw new Error(r.status);
+      const all=(await r.json()).data;
+      dealWide=deck(all.filter(p=>p.width>p.height)); dealTall=deck(all.filter(p=>p.width<=p.height));
+      size(); new ResizeObserver(size).observe(strip);
+      ready=true; await advance(); paint(); start();
+    }catch{ box.querySelector('.ctl').hidden=true; }
+  },{rootMargin:'300px'});
+  near.observe(box); paint();
+})();
 
 // ---------- Footer: real deploy hash from GitHub (stand-in until the Astro build injects it) ----------
 fetch('https://api.github.com/repos/pulkitsidhu/PulkitSidhu.com/commits/main')
