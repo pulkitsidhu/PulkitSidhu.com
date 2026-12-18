@@ -6,3 +6,7 @@ archive/
 
 # Claude Code's local permission settings (personal, not part of the site)
 .claude/
+
+# Full-resolution photo originals stay on this computer (web copies: images/photos/)
+images/street/
+images/sikhtunes/logo.png

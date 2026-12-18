@@ -1,0 +1,17 @@
+{
+  "object": "human",
+  "home": "New York",
+  "family": {
+    "partner": 1,
+    "sons": 2
+  },
+  "photography": {
+    "photos": "/v1/photos.json"
+  },
+  "instrument": "dilruba",
+  "youtube": "Sikh Kirtan and Katha",
+  "side_projects": [
+    "sikhtunes",
+    "gursikh"
+  ]
+}

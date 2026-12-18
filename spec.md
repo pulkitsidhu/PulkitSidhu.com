@@ -37,7 +37,7 @@ These are the only facts the site may state. Adding a new fact requires Pulkit's
 | Startup | Co-founded a stealth GenAI startup: enterprise data to AI via semantic search; deployed at Google, Coupang, Outer Labs |
 | Education | MS Computer Science, Hofstra University |
 | Location | New York |
-| Outside work | Street photography, dilruba, Sikh Kirtan and Katha YouTube channel; side projects SikhTunes, Nihang Singh Armory, VIRSA |
+| Outside work | Street photography, dilruba, Sikh Kirtan and Katha YouTube channel; side projects SikhTunes, GurSikh, Nihang Singh Armory, VIRSA |
 
 ## 3. Design system
 
@@ -126,9 +126,15 @@ Approved by Pulkit as his own on 2026-12-13, so the `draft copy` badge is remove
 Full-width file view: `README.md` tab, repo path `pulkitsidhu/working-with-pulkit`, line numbers, Markdown-style `#` and `##` markers. Sections: intro, How I make decisions, 1:1s, What I expect from senior leaders, Escalating to me. Approved by Pulkit as his own on 2026-12-17, so it has no `draft copy` badge.
 
 ### 4.9 Outside work, `GET /v1/outside_work`
-- Intro: New York, wife, two sons, camera, dilruba, Kirtan channel.
-- **Contact sheet**: 6 street photos on a dark film strip with orange frame numbers and "STREET NYC". Clicking a photo opens it full size; clicking again closes it.
-- "Things I build on weekends" cards: SikhTunes, Nihang Singh Armory, VIRSA.
+- Intro (Pulkit's words): "I live in New York with my wife and our two sons. When I'm not at work I'm usually out with a camera, playing the dilruba instrument, or working on my next build!"
+- Full-width section with no code panel. `/v1/outside_work.json` still exists.
+- **Photo stream** (D25): four photos Pulkit took in different places, in a response panel headed `GET /v1/photos.json`: always one wide and three tall, so photos keep their shape. The wide one moves to a new random spot every round (on phones: above or below the tall ones). Every 7 seconds all four change, on a loop, in random order; every photo is shown once before it repeats. Each photo decodes: scattered pixel tiles resolve into the picture, rippling left to right, echoing the hero name.
+  - Controls: **Pause/Play** and **Next**. Clicking a photo opens it full size; clicking again or Esc closes it. The clock stops while the photos are off screen or one is open full size.
+  - Reduced motion: starts paused and swaps without the tile effect. No JavaScript: four fixed photos show.
+  - Don't label the photos as "street" or "NYC".
+  - Originals stay in `images/street/` on Pulkit's computer (git-ignored, about 800 MB). The site serves 1600px WebP copies (and 800px ones in `thumb/` for the strip) from `images/photos/` with camera metadata removed.
+- "Things I build on weekends" cards: SikhTunes (with its logo beside the name, text underneath; Pulkit's words: "A YouTube channel I run to share Sikh devotional music with listeners worldwide." Links to https://www.youtube.com/@sikh-tunes), GurSikh (logo drawn for this site; "A mobile and web platform to connect Sikhs worldwide. Coming soon." No link until https://www.gursikh.com is live; replaced Nihang Singh Armory on 2026-12-18). VIRSA removed 2026-12-18.
+- Approved by Pulkit on 2026-12-18, so it has no `draft copy` badge.
 - No photos of family.
 
 ### 4.10 Contact, `POST /v1/contact`
@@ -162,6 +168,7 @@ Commands: jump to each section; Ask Pulkit a question; Open LinkedIn profile; Su
 | `/v1/decisions.json` | ADR summaries |
 | `/v1/writing.json` | Published posts: id, title, date, url, linkedin_url, read_minutes |
 | `/v1/outside_work.json` | Outside-work object |
+| `/v1/photos.json` | Photos in the Outside work stream: id, url, size, alt text |
 | `/v1/search-index.json` | Passages for Ask Pulkit |
 | `/llms.txt` | Summary and links for AI agents |
 | `/rss.xml` | Feed of posts (drives the newsletter) |
@@ -253,15 +260,18 @@ The site ships section by section, in this order:
 | D22 | Position Pulkit as a software engineering leader; never describe any role as program management | Accepted |
 | D23 | No résumé on the site (no button, download or ⌘K command) | Accepted |
 | D24 | Live terminal: code-panel requests type in and responses stream back on first view; hero terminal has its own Copy button; reduced motion shows everything at once | Accepted |
+| D25 | Photo stream that decodes four random photos every 7s, replacing the section's code panel and the 6-frame "STREET NYC" contact sheet | Proposed (awaiting Pulkit's review) |
 
 ## 9. Open items before launch
 
 - [x] LinkedIn profile URL: https://www.linkedin.com/in/pulkitsidhu/ (Phase 1 files updated; later-phase sections still say `your-handle` and get fixed as each phase ships)
 - [ ] Real email address
-- [ ] 6 street photos for the contact sheet
+- [x] Photos for Outside work (26, added 2026-12-18)
 - [x] Decisions approved by Pulkit (2026-12-13), badge removed
 - [x] Working with me approved by Pulkit (2026-12-17), no badge
 - [ ] Replace the 3 sample posts with real posts, or hide the list until the first post
 - [ ] Choose a newsletter provider (Buttondown or Kit)
 - [ ] Original high-resolution stage photo for a sharper `og.jpg`
-- [ ] Links for SikhTunes and VIRSA cards
+- [x] SikhTunes card link: https://www.youtube.com/@sikh-tunes
+- [ ] When https://www.gursikh.com is live: link the GurSikh card and drop "Coming soon."
+- [x] Outside work copy approved by Pulkit (2026-12-18), no badge
