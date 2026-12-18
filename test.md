@@ -32,7 +32,7 @@ Legend: 🤖 = should be automated in CI (Playwright or shell). 👀 = manual ch
 |---|---|---|
 | C-01 🤖 | Search all built files for the nickname (pattern `j[a]y`, case-insensitive) | None, including meta tags, JSON, `llms.txt` and the RSS feed. |
 | C-02 👀 | Compare every number on the page with spec.md §2 "Approved facts" | Every claim is listed there. |
-| C-03 🤖 | Search for `draft copy` badges | None on the page: Decisions and Working with me were approved by Pulkit. Any new Claude-written section keeps its badge until he approves it. |
+| C-03 🤖 | Search for `draft copy` badges | None on the page: Decisions and Working with me were approved by Pulkit. Exception: Outside work (Phase 4) shows one until he approves it. Any new Claude-written section keeps its badge until he approves it. |
 | C-04 🤖 | Search for `your-handle`, `hello@pulkitsidhu.com` placeholder, `TODO` | Before launch: list them. At launch: none left. |
 | C-05 👀 | Read Decisions and all posts | No confidential or internal Capital One details. |
 | C-06 🤖 | Count `<img` in the hero; search for a `#speaking` section | Exactly one: the headshot. No Speaking section (spec D11, D20). |
@@ -166,7 +166,7 @@ Use a test post on a branch. **For the LinkedIn steps, use a test LinkedIn app, 
 
 | ID | Steps | Expected |
 |---|---|---|
-| O-01 🤖 | Contact sheet | 6 frames on a dark strip with orange numbers 1–6 and "STREET NYC". |
+| O-01 🤖 | Contact sheet (once the photos are added) | 6 frames on a dark strip with orange numbers 1–6 and "STREET NYC". |
 | O-02 🤖 | Click a frame; click again or press Esc | Opens full size; closes. |
 | O-03 🤖 | Every photo `<img>` | Has descriptive `alt` text, and `loading="lazy"`. |
 | O-04 🤖 | Weekend-build cards | All three link to real URLs (no `#` at launch). |

@@ -128,7 +128,9 @@ Full-width file view: `README.md` tab, repo path `pulkitsidhu/working-with-pulki
 ### 4.9 Outside work, `GET /v1/outside_work`
 - Intro: New York, wife, two sons, camera, dilruba, Kirtan channel.
 - **Contact sheet**: 6 street photos on a dark film strip with orange frame numbers and "STREET NYC". Clicking a photo opens it full size; clicking again closes it.
-- "Things I build on weekends" cards: SikhTunes, Nihang Singh Armory, VIRSA.
+- The contact sheet stays off the page until the 6 photos exist (§9). No placeholder frames on the live site.
+- "Things I build on weekends" cards: SikhTunes (private repo, so no link yet), Nihang Singh Armory (nihangsingh.com), VIRSA (virsa.com).
+- Keeps its `draft copy` badge until Pulkit approves the text.
 - No photos of family.
 
 ### 4.10 Contact, `POST /v1/contact`
@@ -264,4 +266,6 @@ The site ships section by section, in this order:
 - [ ] Replace the 3 sample posts with real posts, or hide the list until the first post
 - [ ] Choose a newsletter provider (Buttondown or Kit)
 - [ ] Original high-resolution stage photo for a sharper `og.jpg`
-- [ ] Links for SikhTunes and VIRSA cards
+- [x] VIRSA card link: https://virsa.com
+- [ ] SikhTunes card link (the repo is private; needs a public page, or stays unlinked)
+- [ ] Outside work copy: approve and remove the `draft copy` badge
