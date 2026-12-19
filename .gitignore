@@ -9,4 +9,5 @@ archive/
 
 # Full-resolution photo originals stay on this computer (web copies: images/photos/)
 images/street/
+images/photos/*.jp*g
 images/sikhtunes/logo.png

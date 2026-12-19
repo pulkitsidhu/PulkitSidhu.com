@@ -208,6 +208,54 @@
       "width": 1600,
       "height": 1067,
       "alt": "A gilded ceiling covered in floral patterns, seen from below"
+    },
+    {
+      "id": "glass_tower_backlit",
+      "url": "/images/photos/glass-tower-backlit.webp",
+      "thumb_url": "/images/photos/thumb/glass-tower-backlit.webp",
+      "width": 1600,
+      "height": 1067,
+      "alt": "A glass skyscraper in silhouette with the sun glowing behind its top"
+    },
+    {
+      "id": "blue_dome_moon",
+      "url": "/images/photos/blue-dome-moon.webp",
+      "thumb_url": "/images/photos/thumb/blue-dome-moon.webp",
+      "width": 1067,
+      "height": 1600,
+      "alt": "A round tower with a blue-lit glass dome at dusk, a full moon beside it and dark trees in front"
+    },
+    {
+      "id": "looking_up",
+      "url": "/images/photos/looking-up.webp",
+      "thumb_url": "/images/photos/thumb/looking-up.webp",
+      "width": 1600,
+      "height": 1067,
+      "alt": "Looking straight up at skyscrapers framing a cloudy sky"
+    },
+    {
+      "id": "tree_lined_street",
+      "url": "/images/photos/tree-lined-street.webp",
+      "thumb_url": "/images/photos/thumb/tree-lined-street.webp",
+      "width": 1600,
+      "height": 1055,
+      "alt": "Black and white view down a brick street lined with trees toward tall buildings"
+    },
+    {
+      "id": "rooftops_in_steam",
+      "url": "/images/photos/rooftops-in-steam.webp",
+      "thumb_url": "/images/photos/thumb/rooftops-in-steam.webp",
+      "width": 1175,
+      "height": 1600,
+      "alt": "Black and white view of ornate old buildings and a domed tower behind drifting steam"
+    },
+    {
+      "id": "crosswalk_at_dusk",
+      "url": "/images/photos/crosswalk-at-dusk.webp",
+      "thumb_url": "/images/photos/thumb/crosswalk-at-dusk.webp",
+      "width": 900,
+      "height": 1600,
+      "alt": "A wide city crosswalk at dusk with a lit tower in the distance"
     }
   ],
   "has_more": false

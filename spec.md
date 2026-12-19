@@ -280,7 +280,7 @@ The site ships section by section, in this order:
 - [x] Contact form connected to its own Formspree form (2026-12-19)
 - [ ] Contact form: Pulkit to send a real test message and confirm it arrives
 - [x] Contact copy approved by Pulkit (2026-12-19), no badge
-- [x] Photos for Outside work (26, added 2026-12-18)
+- [x] Photos for Outside work (26 added 2026-12-18, 6 more on 2026-12-19)
 - [x] Decisions approved by Pulkit (2026-12-13), badge removed
 - [x] Working with me approved by Pulkit (2026-12-17), no badge
 - [ ] Replace the 3 sample posts with real posts, or hide the list until the first post
