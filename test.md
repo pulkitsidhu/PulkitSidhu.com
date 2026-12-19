@@ -230,7 +230,7 @@ Use a test post on a branch. **For the LinkedIn steps, use a test LinkedIn app, 
 | L-03 👀 | Paste the URL into LinkedIn Post Inspector (linkedin.com/post-inspector) | Shows title, description and the stage photo preview. |
 | L-04 👀 | Paste the URL into Slack and iMessage | Same preview. |
 | L-05 🤖 | `curl -I https://pulkitsidhu.com` and `http://` and `www.` | HTTPS works; http and www redirect to https://pulkitsidhu.com. |
-| L-06 🤖 | `/sitemap.xml` and `/robots.txt` | Present and valid. |
+| L-06 🤖 | `/sitemap.xml` and `/robots.txt` | Present and valid. The sitemap lists the home page and every post in `/v1/writing.json`; each URL returns 200. |
 | L-07 🤖 | A missing page, such as `/nope` | Custom 404 page in the same design. |
 
 ## 17. Cross-browser

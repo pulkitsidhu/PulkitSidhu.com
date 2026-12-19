@@ -60,6 +60,7 @@ The site is an **API reference** (Stripe-docs style). Each section is an endpoin
 
 ### Typography
 - **Schibsted Grotesk** for all prose and headings. Hero name: weight 900, tight letter-spacing.
+- Both fonts are served from `/fonts/` on this site, not from Google, so text shows sooner (open license files are alongside).
 - **JetBrains Mono** only for things that really are code: routes, JSON, tokens, the terminal, the counter.
 
 ### Shape
@@ -159,6 +160,10 @@ Commands: jump to each section; Ask Pulkit a question; Contact me; Open LinkedIn
 - Empty question → "Type a question first." No match → an honest "nothing on this site answers that yet" with a suggestion to email.
 - **v1 (launch):** in-browser retrieval over a build-time search index (`/v1/search-index.json`).
 - **v2 (later):** a serverless function sends the question plus the matching passages to the Claude API and returns a short answer with citations. GitHub Pages can't run server code, so this needs a small function host (Cloudflare Workers or Vercel). Requires an API key stored as a secret, rate limiting, and a "replies may be imperfect" note.
+- **Question log (later, not started):** save what visitors ask, so Pulkit can find content gaps (unanswered questions first), fix poor matches, choose better suggested questions, find post ideas and decide whether v2 is worth building.
+  - Save only: the question, time, answered or not, sections shown. No name, IP address, location or cookies. Mask emails and phone numbers. Delete after 90 days.
+  - Tell visitors. Never store the log in this public repo. A logging failure must never block an answer.
+  - Suggested approach: a Cloudflare Worker with a small private database, reusable for v2.
 
 ## 5. Real API and machine-readable files
 
@@ -233,6 +238,7 @@ The site ships section by section, in this order:
 | 3 | Working with me | §4.8 |
 | 4 | Outside work | §4.9 |
 | 5 | Contact + `llms.txt` | §4.10, §5 |
+| Later | Ask Pulkit question log (not started) | §4.14 |
 
 ## 8. Decisions log
 
@@ -269,6 +275,7 @@ The site ships section by section, in this order:
 
 ## 9. Open items before launch
 
+- [x] 404 page, `sitemap.xml`, `robots.txt` (2026-12-19). Until the Astro move, add each new post to `sitemap.xml` by hand
 - [x] LinkedIn profile URL: https://www.linkedin.com/in/pulkitsidhu/ (Phase 1 files updated; later-phase sections still say `your-handle` and get fixed as each phase ships)
 - [x] Contact form connected to its own Formspree form (2026-12-19)
 - [ ] Contact form: Pulkit to send a real test message and confirm it arrives
@@ -282,3 +289,4 @@ The site ships section by section, in this order:
 - [x] SikhTunes card link: https://www.youtube.com/@sikh-tunes
 - [ ] When https://www.gursikh.com is live: link the GurSikh card and drop "Coming soon."
 - [x] Outside work copy approved by Pulkit (2026-12-18), no badge
+- [ ] Ask Pulkit question log (§4.14, later). Pulkit to decide: storage (Cloudflare Worker suggested, Formspree or Google Sheet); notice (visible note suggested, opt-in checkbox, or log only unanswered questions); review (weekly email summary suggested, on demand, or an email per question)
