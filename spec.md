@@ -140,7 +140,7 @@ Full-width file view: `README.md` tab, repo path `pulkitsidhu/working-with-pulki
 - **Contact me** button opens a dialog with a form: name, email, message, **Send message**. Also a ⌘K command. Attribute list: LinkedIn only. No GitHub link and no public email address (D28).
 - Messages go to a Formspree form of their own (endpoint in the form's `action`; hidden `_gotcha` field traps bots).
 - Validation: "Enter your name."; "Enter your email address."; "That email doesn't look right. Check it and try again."; "Enter a message." Success: the form is replaced by "Message sent. Thanks, I'll get back to you." and a **Back to site** button that closes the dialog; opening it again shows an empty form. Server error: "Your message was not sent. Try again in a minute, or message me on LinkedIn." Typed text is kept after an error. Clicking outside the form does not close it, so a half-written message isn't lost; × and Esc do.
-- The code panel shows a joke `202 accepted` response, with the comment "the one fake endpoint. the Contact me button is real." It has no Copy button, because the endpoint isn't real.
+- The code panel shows an example `202 accepted` response, with the comment "just an example. use the Contact me button." It has no Copy button, because the endpoint isn't real.
 
 ### 4.11 Changelog (not on the site)
 Kept in `CHANGELOG.md` in the repo: version, date and one-line description, newest first. Not shown on the site (D26).
