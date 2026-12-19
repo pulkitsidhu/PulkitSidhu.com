@@ -693,15 +693,26 @@ a.btn{text-decoration:none}
   const rnd=n=>Array.from({length:n},()=>g[Math.random()*g.length|0]).join('');
   tok.textContent=rnd(24);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  el.setAttribute('aria-label',target); el.classList.add('scrambling');
-  const dur=1100; let start;
+  el.setAttribute('aria-label',target);
+  const dur=1100; let start, lines=target;
+  // Hold the finished name's height and line break while letters change width, so the text below doesn't jump
+  function hold(){
+    el.classList.remove('scrambling'); el.style.height=el.style.whiteSpace=''; el.textContent=target;
+    const h=el.offsetHeight;
+    lines=h>parseFloat(getComputedStyle(el).lineHeight)*1.5?target.replace(' ','\n'):target;
+    el.textContent=lines;
+    el.style.height=h+'px'; el.style.whiteSpace='pre';
+    el.classList.add('scrambling');
+  }
   function f(now){
     start??=now; const t=Math.min((now-start)/dur,1), r=Math.floor(t*target.length);
-    let out=''; for(let i=0;i<target.length;i++){const c=target[i]; out+= i<r||c===' '?c:g[Math.random()*g.length|0];}
+    let out=''; for(let i=0;i<lines.length;i++){const c=lines[i]; out+= i<r||c===' '||c==='\n'?c:g[Math.random()*g.length|0];}
     el.textContent=out; if(r>target.length*.6) el.classList.remove('scrambling');
-    if(t<1) requestAnimationFrame(f); else {el.textContent=target; el.classList.remove('scrambling');}
+    if(t<1) requestAnimationFrame(f); else {el.textContent=target; el.classList.remove('scrambling'); el.style.height=el.style.whiteSpace='';}
   }
-  setTimeout(()=>requestAnimationFrame(f),250);
+  // Measure once the font is in (or after half a second, if it's slow)
+  const go=()=>{ if(el.style.height) return; hold(); setTimeout(()=>requestAnimationFrame(f),250); };
+  document.fonts.load('900 1em "Schibsted Grotesk"').then(go,go); setTimeout(()=>{ if(!start) go(); },500);
 })();
 
 // ---------- Copy buttons ----------

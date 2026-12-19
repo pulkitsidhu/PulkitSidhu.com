@@ -91,7 +91,7 @@ Highlights the section in view.
 
 ### 4.4 Profile (hero), `GET /v1/profile`
 - Token line: `tok_` + 24 random hex characters.
-- Name scrambles from random hex into "Pulkit Sidhu" over about 1.1s.
+- Name scrambles from random hex into "Pulkit Sidhu" over about 1.1s. The text below it must not move while it does.
 - Lede: "I lead engineering for digital payments: authorization, tokenization and wallets, on systems that move billions of transactions a day."
 - Supporting line (Pulkit's words): "Engineering leader, modernizing Payments Tokenization on high throughput and sub-millisecond latency on distributed global systems. Over 20+ years at Stripe, Broadridge and New York Life, I've moved mainframes to cloud-native and built 400+ engineer organizations. Now: AI-led delivery and building the AI-native engineering org."
 - **Terminal block** (above the buttons; a `Terminal` header with its own **Copy** button, and clicking anywhere on the block also copies):
@@ -278,7 +278,7 @@ The site ships section by section, in this order:
 - [x] 404 page, `sitemap.xml`, `robots.txt` (2026-12-19). Until the Astro move, add each new post to `sitemap.xml` by hand
 - [x] LinkedIn profile URL: https://www.linkedin.com/in/pulkitsidhu/ (Phase 1 files updated; later-phase sections still say `your-handle` and get fixed as each phase ships)
 - [x] Contact form connected to its own Formspree form (2026-12-19)
-- [ ] Contact form: Pulkit to send a real test message and confirm it arrives
+- [x] Contact form: Pulkit confirmed a real message arrives (2026-12-19)
 - [x] Contact copy approved by Pulkit (2026-12-19), no badge
 - [x] Photos for Outside work (26 added 2026-12-18, 6 more on 2026-12-19)
 - [x] Decisions approved by Pulkit (2026-12-13), badge removed
