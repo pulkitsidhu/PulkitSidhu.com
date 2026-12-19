@@ -32,7 +32,7 @@ Legend: 🤖 = should be automated in CI (Playwright or shell). 👀 = manual ch
 |---|---|---|
 | C-01 🤖 | Search all built files for the nickname (pattern `j[a]y`, case-insensitive) | None, including meta tags, JSON, `llms.txt` and the RSS feed. |
 | C-02 👀 | Compare every number on the page with spec.md §2 "Approved facts" | Every claim is listed there. |
-| C-03 🤖 | Search for `draft copy` badges | Only Contact, until Pulkit approves it. Decisions, Working with me and Outside work are approved. Any new Claude-written section keeps its badge until he approves it. |
+| C-03 🤖 | Search for `draft copy` badges | None on the page: Decisions, Working with me, Outside work and Contact were approved by Pulkit. Any new Claude-written section keeps its badge until he approves it. |
 | C-04 🤖 | Search for `your-handle`, `hello@pulkitsidhu.com` placeholder, `CONTACT_FORM_ID`, `TODO` | Before launch: list them. At launch: none left. |
 | C-05 👀 | Read Decisions and all posts | No confidential or internal Capital One details. |
 | C-06 🤖 | Count `<img` in the hero; search for a `#speaking` section | Exactly one: the headshot. No Speaking section (spec D11, D20). |
