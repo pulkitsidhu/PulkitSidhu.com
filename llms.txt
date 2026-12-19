@@ -1,0 +1,24 @@
+# Pulkit Sidhu
+
+> Pulkit Sidhu is a Sr. Director of Software Engineering at Capital One, Digital Payments Tech, leading the modernization of Payments Tokenization. 20+ years of experience, including Stripe, Broadridge and New York Life. Based in New York.
+
+An executive engineering leader who is still hands-on. Has led systems that process 3B+ transactions a day and built organizations of 400+ engineers. Current focus: payments tokenization, AI-led delivery, and what an AI-native engineering organization looks like.
+
+## Machine-readable profile
+- [Profile](https://pulkitsidhu.com/v1/profile.json): role, scope, scale and links
+- [Experience](https://pulkitsidhu.com/v1/experience.json): roles and highlights
+- [Decisions](https://pulkitsidhu.com/v1/decisions.json): architecture decision records
+- [Writing](https://pulkitsidhu.com/v1/writing.json): posts, with dates and links
+- [Outside work](https://pulkitsidhu.com/v1/outside_work.json): photography, music and side projects
+
+## Pages
+- [Home](https://pulkitsidhu.com/): full profile
+- [Working with me](https://pulkitsidhu.com/#readme): how Pulkit leads, decides and runs 1:1s
+
+## Posts
+- [ACH and wires were built for a world that closed at 5pm. Real-time payments weren't.](https://pulkitsidhu.com/writing/ach-wires-real-time-payments/)
+- [AI in Payments has a data quality problem, not an adoption problem](https://pulkitsidhu.com/writing/ai-payments-data-quality/)
+- [AI spend needs instrumentation before spending caps](https://pulkitsidhu.com/writing/ai-spend-instrumentation/)
+
+## Contact
+- [LinkedIn](https://www.linkedin.com/in/pulkitsidhu/): the best way to reach Pulkit

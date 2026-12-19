@@ -9,7 +9,7 @@ The personal website of **Pulkit Sidhu**, Sr. Director of Software Engineering a
 The site has one job: show that Pulkit is an **executive engineering leader who is still hands-on**. Every design and content choice should serve both halves at once:
 
 - **Executive:** judgment, scale, clear communication, leadership philosophy.
-- **Hands-on:** it is built like a product. Real API endpoints, a changelog, deploy hashes, decision records.
+- **Hands-on:** it is built like a product. Real API endpoints, deploy hashes, decision records.
 
 The design concept is **"the site is an API reference"**, in the style of Stripe's docs. Each section is an endpoint (`GET /v1/experience`), with readable prose on the left and a real request/response code panel on the right. The signature moment is the hero: Pulkit's name loads as a scrambled payment token and "detokenizes" into plain text.
 
@@ -39,7 +39,7 @@ Pulkit is using this project to learn Git and GitHub. When working with him:
 - One change per branch. Branch names: `feat/…`, `fix/…`, `content/…`, `post/…`, `chore/…`.
 - Commit messages in the conventional style: `feat: add ⌘K menu`, `fix: counter class collides with README`, `post: tokenization migrations`.
 - Open a pull request for every change. CI must pass before merging.
-- After a user-visible change, add a line to the changelog (in `src/data/changelog.json` after the Astro move; in `index.html` before it).
+- After a user-visible change, add a line to `CHANGELOG.md`. It stays in the repo and is not shown on the site (D26).
 
 ## Commands
 
@@ -65,7 +65,7 @@ npm test             # automated checks from test.md
 ```
 src/
   content/posts/        one Markdown file per post (the Writing section)
-  data/                 profile, experience, decisions, readme, changelog (single source of truth)
+  data/                 profile, experience, decisions, readme (single source of truth)
   pages/index.astro     the one-page site
   pages/v1/*.json.ts    the real API endpoints, generated from src/data
   pages/llms.txt.ts     generated from src/data
@@ -81,5 +81,5 @@ The page and the JSON endpoints must read from the same `src/data` files, so the
 1. It matches `spec.md`.
 2. The relevant sections of `test.md` pass, plus the "Every change" smoke test.
 3. It works at 390px (mobile) and 1280px (desktop).
-4. Changelog updated if visitors can see the change.
+4. `CHANGELOG.md` updated if visitors can see the change.
 5. PR opened with a short description of what changed and how it was tested.

@@ -86,7 +86,6 @@ Only two animated moments: the hero name scramble and the counter. Both respect 
 
 ### 4.3 Sidebar (desktop only)
 Reference: Profile, Experience, Decisions, Writing, Working with me, Outside work, Contact (POST).
-Meta: Changelog, llms.txt.
 Highlights the section in view.
 
 ### 4.4 Profile (hero), `GET /v1/profile`
@@ -138,17 +137,20 @@ Full-width file view: `README.md` tab, repo path `pulkitsidhu/working-with-pulki
 - No photos of family.
 
 ### 4.10 Contact, `POST /v1/contact`
-Attribute list: email, LinkedIn, GitHub. The code panel shows a joke `202 accepted` response, with the comment "the one fake endpoint. Email me instead."
+- **Contact me** button opens a dialog with a form: name, email, message, **Send message**. Also a ⌘K command. Attribute list: LinkedIn only. No GitHub link and no public email address (D28).
+- Messages go to a Formspree form of their own (endpoint in the form's `action`; hidden `_gotcha` field traps bots).
+- Validation: "Enter your name."; "Enter your email address."; "That email doesn't look right. Check it and try again."; "Enter a message." Success: the form is replaced by "Message sent. Thanks, I'll get back to you." and a **Back to site** button that closes the dialog; opening it again shows an empty form. Server error: "Your message was not sent. Try again in a minute, or message me on LinkedIn." Typed text is kept after an error. Clicking outside the form does not close it, so a half-written message isn't lost; × and Esc do.
+- The code panel shows a joke `202 accepted` response, with the comment "the one fake endpoint. the Contact me button is real." It has no Copy button, because the endpoint isn't real.
 
-### 4.11 Changelog, `GET /CHANGELOG`
-Semantic versions, date and one-line description. Newest first.
+### 4.11 Changelog (not on the site)
+Kept in `CHANGELOG.md` in the repo: version, date and one-line description, newest first. Not shown on the site (D26).
 
 ### 4.12 Footer
 `© 2027. Hand-built by Pulkit Sidhu` (fixed year, set by Pulkit) and `deploy <short commit hash> on main`, linked to the commit on GitHub. The hash is injected at build time.
 
 ### 4.13 ⌘K command menu
 Opens with ⌘K / Ctrl+K or the Search button. Filter by typing, arrow keys to move, Enter to run, Esc to close.
-Commands: jump to each section; Ask Pulkit a question; Open LinkedIn profile; Subscribe to the newsletter; Email Pulkit; Copy profile API request.
+Commands: jump to each section; Ask Pulkit a question; Contact me; Open LinkedIn profile; Subscribe to the newsletter; Copy profile API request.
 
 ### 4.14 Ask Pulkit
 - Opened from the top-bar button, the **floating square button at bottom left**, and ⌘K.
@@ -170,7 +172,7 @@ Commands: jump to each section; Ask Pulkit a question; Open LinkedIn profile; Su
 | `/v1/outside_work.json` | Outside-work object |
 | `/v1/photos.json` | Photos in the Outside work stream: id, url, size, alt text |
 | `/v1/search-index.json` | Passages for Ask Pulkit |
-| `/llms.txt` | Summary and links for AI agents |
+| `/llms.txt` | Summary and links for AI agents. No visible link on the site; only a `<link>` tag in the page `<head>` points to it (D27) |
 | `/rss.xml` | Feed of posts (drives the newsletter) |
 
 All are generated at build time from `src/data` and `src/content/posts`, the same sources the page uses.
@@ -230,7 +232,7 @@ The site ships section by section, in this order:
 | 2 | Decisions + Writing | §4.6, §4.7 |
 | 3 | Working with me | §4.8 |
 | 4 | Outside work | §4.9 |
-| 5 | Contact + Meta (changelog + `llms.txt`) | §4.10, §4.11, §5 |
+| 5 | Contact + `llms.txt` | §4.10, §5 |
 
 ## 8. Decisions log
 
@@ -244,7 +246,7 @@ The site ships section by section, in this order:
 | D6 | Ask Pulkit, grounded only in site content with sources | Accepted |
 | D7 | Decision records (ADRs) | Accepted |
 | D8 | Working with me as a README | Accepted |
-| D9 | ⌘K menu, deploy hash in footer, changelog | Accepted |
+| D9 | ⌘K menu, deploy hash in footer, changelog | Accepted (changelog reversed by D26) |
 | D10 | Portrait in the hero | Rejected (reversed by D20) |
 | D11 | Stage photo as an on-page Speaking section | Rejected (used only as link-preview image) |
 | D12 | LinkedIn button in the top bar | Rejected (hero, Contact, ⌘K only) |
@@ -261,11 +263,16 @@ The site ships section by section, in this order:
 | D23 | No résumé on the site (no button, download or ⌘K command) | Accepted |
 | D24 | Live terminal: code-panel requests type in and responses stream back on first view; hero terminal has its own Copy button; reduced motion shows everything at once | Accepted |
 | D25 | Photo stream that decodes four random photos every 7s, replacing the section's code panel and the 6-frame "STREET NYC" contact sheet | Proposed (awaiting Pulkit's review) |
+| D26 | No changelog on the site; kept in `CHANGELOG.md` in the repo | Accepted |
+| D27 | `llms.txt` is published for AI tools but never linked visibly on the site | Accepted |
+| D28 | Contact is a form in a dialog (Formspree) plus LinkedIn; no GitHub link or public email address | Accepted |
 
 ## 9. Open items before launch
 
 - [x] LinkedIn profile URL: https://www.linkedin.com/in/pulkitsidhu/ (Phase 1 files updated; later-phase sections still say `your-handle` and get fixed as each phase ships)
-- [ ] Real email address
+- [x] Contact form connected to its own Formspree form (2026-12-19)
+- [ ] Contact form: Pulkit to send a real test message and confirm it arrives
+- [ ] Contact copy: Pulkit to approve, then remove the `draft copy` badge
 - [x] Photos for Outside work (26, added 2026-12-18)
 - [x] Decisions approved by Pulkit (2026-12-13), badge removed
 - [x] Working with me approved by Pulkit (2026-12-17), no badge
