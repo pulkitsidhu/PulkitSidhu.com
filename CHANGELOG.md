@@ -2,6 +2,7 @@
 
 What changed on pulkitsidhu.com, newest first. Kept in the repo, not shown on the site.
 
+- **v0.13.1** (2026-12-19): Contact copy approved, so its draft label is gone. Removed the extra divider under LinkedIn.
 - **v0.13.0** (2026-12-19): Launch basics: a custom 404 page, `sitemap.xml`, `robots.txt`, faster loading with fonts served from this site, and better contrast.
 - **v0.12.1** (2026-12-19): Clearer note in the Contact code panel.
 - **v0.12.0** (2026-12-19): Phase 5: Contact, with a message form, plus `/llms.txt`, a plain-text summary for AI tools. The changelog moved from the page to this file.
