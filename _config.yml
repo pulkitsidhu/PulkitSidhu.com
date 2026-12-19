@@ -2,6 +2,7 @@
 # The project docs live in the repo but are not published as pages on pulkitsidhu.com.
 exclude:
   - README.md
+  - CHANGELOG.md
   - CLAUDE.md
   - spec.md
   - test.md

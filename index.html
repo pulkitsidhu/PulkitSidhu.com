@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://pulkitsidhu.com">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/json" href="v1/profile.json">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI tools">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -207,13 +208,19 @@ details.adr[open] .chev{transform:rotate(90deg)}
 .md p,.md ul{margin:0 0 .5rem}
 .md ul{padding-left:1.2rem}
 
-/* changelog */
-.log{list-style:none;margin:1.5rem 0 0;padding:0;font-family:var(--mono);font-size:.88rem}
-.log li{display:grid;grid-template-columns:5.5rem 6.5rem 1fr;gap:1rem;padding:.75rem 0;border-top:1px solid var(--rule)}
-.log li:last-child{border-bottom:1px solid var(--rule)}
-.log .h{color:var(--kesri-ink)}
-.log .d{color:var(--slate)}
-.log .m{font-family:var(--sans);font-size:1rem}
+/* contact form */
+.cform{display:grid;padding:1rem 1.15rem 1.15rem}
+.cform label{font-size:.9rem;font-weight:500;margin-bottom:.25rem}
+.cform input,.cform textarea{width:100%;font:inherit;background:#fff;border:1px solid var(--rule);border-radius:7px;padding:.5rem .75rem;margin-bottom:.9rem;color:var(--ink)}
+.cform textarea{resize:vertical;min-height:7rem}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--kesri);outline-offset:0;border-color:transparent}
+.cform .btn{justify-self:start;padding:.5rem 1rem}
+.cform .msg{margin:0;font-size:.9rem}
+.cform .msg:not(:empty){margin-bottom:.9rem}
+.cform .msg.bad{color:#A3302A}
+.cdone{padding:1.5rem 1.15rem}
+.cdone p{margin:0 0 1.1rem;font-size:1.1rem}
+.cdone .btn{padding:.5rem 1rem}
 
 /* footer */
 footer{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
@@ -305,8 +312,6 @@ a.btn{text-decoration:none}
   .bar .btn .lbl{display:none}
   .adr dl{grid-template-columns:1fr;gap:.2rem}
   .adr dt{padding-top:.6rem}
-  .log li{grid-template-columns:4.5rem 1fr}
-  .log .d{display:none}
   .md{grid-template-columns:1fr}
   .md .ln{display:none}
   details.adr summary{grid-template-columns:1fr auto}
@@ -340,6 +345,7 @@ a.btn{text-decoration:none}
       <li><a href="#writing"><span class="verb get">GET</span>Writing</a></li>
       <li><a href="#readme"><span class="verb get">GET</span>Working with me</a></li>
       <li><a href="#life"><span class="verb get">GET</span>Outside work</a></li>
+      <li><a href="#contact"><span class="verb post">POST</span>Contact</a></li>
     </ol>
   </nav>
 
@@ -586,34 +592,29 @@ a.btn{text-decoration:none}
       </div>
     </section>
 
-    <!-- CHANGELOG -->
-    <!-- Hidden until Phase 5 (Contact + Meta). Keep adding lines here. -->
-    <section class="ep wide" id="changelog" aria-labelledby="cl-h" hidden>
+    <!-- CONTACT -->
+    <section class="ep" id="contact" aria-labelledby="ct-h">
       <div>
-        <p class="route"><span class="verb get">GET</span>/CHANGELOG</p>
-        <h2 id="cl-h">Changelog</h2>
-        <p>This site is a product, so it ships like one.</p>
-        <ol class="log" reversed>
-          <li><span class="h">v0.11.0</span><span class="d">2026-12-18</span><span class="m">Phase 4: Outside work, with weekend projects, a photo stream that decodes four new pictures every 7 seconds, and two new endpoints: /v1/outside_work.json and /v1/photos.json.</span></li>
-          <li><span class="h">v0.10.1</span><span class="d">2026-12-17</span><span class="m">Removed the prototype note from Ask Pulkit, and the extra divider under the last Experience role.</span></li>
-          <li><span class="h">v0.10.0</span><span class="d">2026-12-17</span><span class="m">Phase 3: Working with me, a README for anyone who works with Pulkit.</span></li>
-          <li><span class="h">v0.9.0</span><span class="d">2026-12-17</span><span class="m">Code panels now run like a live terminal: the request types in and the response streams back. The hero terminal has its own Copy button.</span></li>
-          <li><span class="h">v0.8.5</span><span class="d">2026-12-17</span><span class="m">Removed the Résumé button from the hero.</span></li>
-          <li><span class="h">v0.8.4</span><span class="d">2026-12-13</span><span class="m">Removed "View this site on GitHub" from the ⌘K menu.</span></li>
-          <li><span class="h">v0.8.3</span><span class="d">2026-12-13</span><span class="m">Centered the headshot panel in the hero.</span></li>
-          <li><span class="h">v0.8.2</span><span class="d">2026-12-13</span><span class="m">New post: AI spend needs instrumentation before spending caps.</span></li>
-          <li><span class="h">v0.8.1</span><span class="d">2026-12-13</span><span class="m">New post: AI in Payments has a data quality problem, not an adoption problem.</span></li>
-          <li><span class="h">v0.8.0</span><span class="d">2026-12-13</span><span class="m">Phase 2: Decisions and Writing, with a working newsletter signup.</span></li>
-          <li><span class="h">v0.7.1</span><span class="d">2026-12-13</span><span class="m">Rewrote the hero introduction and the Capital One and New York Life entries, and added early-career experience.</span></li>
-          <li><span class="h">v0.7.0</span><span class="d">2026-12-13</span><span class="m">Phase 1 launch: Profile and Experience are live on pulkitsidhu.com.</span></li>
-          <li><span class="h">v0.6.1</span><span class="d">2026-12-13</span><span class="m">Replaced the profile code panel with a headshot, served as a real API response.</span></li>
-          <li><span class="h">v0.6.0</span><span class="d">2026-12-12</span><span class="m">Replaced the status label with a live estimate of transactions since you arrived.</span></li>
-          <li><span class="h">v0.5.0</span><span class="d">2026-12-12</span><span class="m">Added a share preview image for links on LinkedIn, Slack and iMessage.</span></li>
-          <li><span class="h">v0.4.0</span><span class="d">2026-12-12</span><span class="m">Added LinkedIn, a newsletter signup, a floating Ask Pulkit button and a live terminal line in the hero.</span></li>
-          <li><span class="h">v0.3.0</span><span class="d">2026-12-12</span><span class="m">Added decision records, the working-with-me README, Ask Pulkit, the ⌘K menu and real JSON endpoints.</span></li>
-          <li><span class="h">v0.2.0</span><span class="d">2026-12-12</span><span class="m">Redesigned as an API reference.</span></li>
-          <li><span class="h">v0.1.0</span><span class="d">2026-12-12</span><span class="m">First draft, with the tokenized name.</span></li>
-        </ol>
+        <p class="route"><span class="verb post">POST</span>/v1/contact</p>
+        <h2 id="ct-h">Contact<span class="draft">draft copy</span></h2>
+        <p>Open to conversations about payments platforms, AI in engineering orgs, and engineering leadership. Send me a message here, or find me on LinkedIn.</p>
+        <p><button class="btn primary" type="button" id="open-contact" aria-haspopup="dialog">Contact me</button></p>
+        <ul class="attrs">
+          <li><span class="k">linkedin</span><span class="t">url</span><p><a href="https://www.linkedin.com/in/pulkitsidhu/" rel="me noopener" target="_blank">linkedin.com/in/pulkitsidhu</a></p></li>
+        </ul>
+      </div>
+      <div class="code" aria-label="Contact example">
+        <header><span>Request</span></header>
+<pre class="req">curl pulkitsidhu.com/v1/contact \
+  -d <span class="s1">name</span>=<span class="s1">"Your name"</span> \
+  -d <span class="s1">email</span>=<span class="s1">"you@company.com"</span> \
+  -d <span class="s1">message</span>=<span class="s1">"Let's talk"</span></pre>
+        <header><span>Response 202</span></header>
+<pre>{
+  <span class="k1">"status"</span>: <span class="s1">"accepted"</span>
+}
+<span class="c1">// the one fake endpoint.
+// the Contact me button is real.</span></pre>
       </div>
     </section>
 
@@ -634,6 +635,30 @@ a.btn{text-decoration:none}
   <div class="pal-in"><span class="gt" aria-hidden="true">&gt;</span><input id="pal-q" type="text" placeholder="Jump to a section or run a command" autocomplete="off" role="combobox" aria-controls="pal-list" aria-expanded="true"></div>
   <ul id="pal-list" role="listbox"></ul>
   <div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to run</span><span><kbd>Esc</kbd> to close</span></div>
+</dialog>
+
+<!-- contact form -->
+<dialog class="modal" id="contact-dlg" aria-labelledby="cf-h">
+  <div class="ask-head">
+    <div><h2 id="cf-h">Contact me</h2><p id="cf-sub">I'll only use your email address to reply.</p></div>
+    <button class="x" type="button" id="contact-close" aria-label="Close">×</button>
+  </div>
+  <form class="cform" id="contact-form" action="https://formspree.io/f/xljnwqaw" method="POST" novalidate>
+    <label for="cf-name">Name</label>
+    <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-msg">
+    <label for="cf-email">Email</label>
+    <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-msg">
+    <label for="cf-message">Message</label>
+    <textarea id="cf-message" name="message" rows="5" required aria-describedby="cf-msg"></textarea>
+    <input type="hidden" name="_subject" value="New message on pulkitsidhu.com">
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <p class="msg" id="cf-msg" aria-live="polite"></p>
+    <button class="btn primary" type="submit">Send message</button>
+  </form>
+  <div class="cdone" id="cf-done" hidden>
+    <p id="cf-done-t">Message sent. Thanks, I'll get back to you.</p>
+    <button class="btn primary" type="button" id="cf-back" aria-describedby="cf-done-t">Back to site</button>
+  </div>
 </dialog>
 
 <!-- ask pulkit -->
@@ -751,12 +776,38 @@ document.getElementById('fab-ask').addEventListener('click',openAsk);
 document.getElementById('ask-close').addEventListener('click',()=>ask.close());
 ask.addEventListener('click',e=>{ if(e.target===ask) ask.close(); });
 
+// ---------- Contact form (Formspree) ----------
+const cd=document.getElementById('contact-dlg'), cf=document.getElementById('contact-form'), cm=document.getElementById('cf-msg');
+const cSay=(cls,txt)=>{ cm.className='msg '+cls; cm.textContent=txt; };
+const cDone=on=>{ cf.hidden=on; document.getElementById('cf-sub').hidden=on; document.getElementById('cf-done').hidden=!on; };
+const openContact=()=>{ cSay('',''); cDone(false); cd.showModal(); cf.elements.name.focus(); };
+document.getElementById('open-contact').addEventListener('click',openContact);
+document.getElementById('contact-close').addEventListener('click',()=>cd.close());
+document.getElementById('cf-back').addEventListener('click',()=>cd.close());
+cf.addEventListener('input',()=>cSay('',''));
+cf.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const {name,email,message}=cf.elements, bad=(el,txt)=>{ cSay('bad',txt); el.focus(); };
+  if(!name.value.trim()) return bad(name,'Enter your name.');
+  if(!email.value.trim()) return bad(email,'Enter your email address.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) return bad(email,"That email doesn't look right. Check it and try again.");
+  if(!message.value.trim()) return bad(message,'Enter a message.');
+  const btn=cf.querySelector('button[type=submit]'); btn.disabled=true; cSay('','Sending…');
+  try{
+    const r=await fetch(cf.action,{method:'POST',body:new FormData(cf),headers:{Accept:'application/json'}});
+    if(!r.ok) throw new Error(r.status);
+    cf.reset(); cSay('',''); cDone(true); document.getElementById('cf-back').focus();
+  }catch{ cSay('bad','Your message was not sent. Try again in a minute, or message me on LinkedIn.'); }
+  finally{ btn.disabled=false; }
+});
+
 // ---------- Command palette ----------
 const pal=document.getElementById('pal'), pq=document.getElementById('pal-q'), pl=document.getElementById('pal-list');
 const go=id=>()=>document.getElementById(id).scrollIntoView();
 const CMDS=[
-  ['Profile','Jump to',go('profile')],['Experience','Jump to',go('experience')],['Decisions','Jump to',go('decisions')],['Writing','Jump to',go('writing')],['Working with me','Jump to',go('readme')],['Outside work','Jump to',go('life')],
+  ['Profile','Jump to',go('profile')],['Experience','Jump to',go('experience')],['Decisions','Jump to',go('decisions')],['Writing','Jump to',go('writing')],['Working with me','Jump to',go('readme')],['Outside work','Jump to',go('life')],['Contact','Jump to',go('contact')],
   ['Ask Pulkit a question','Action',()=>setTimeout(openAsk,0)],
+  ['Contact me','Action',()=>setTimeout(openContact,0)],
   ['Open LinkedIn profile','Action',()=>window.open('https://www.linkedin.com/in/pulkitsidhu/','_blank','noopener')],
   ['Subscribe to the newsletter','Action',()=>{document.getElementById('subscribe').scrollIntoView();setTimeout(()=>document.getElementById('sub-email').focus(),400);}],
   ['Copy profile API request','Action',()=>navigator.clipboard?.writeText('curl https://pulkitsidhu.com/v1/profile.json')],

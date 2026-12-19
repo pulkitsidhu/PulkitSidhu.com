@@ -32,8 +32,8 @@ Legend: 🤖 = should be automated in CI (Playwright or shell). 👀 = manual ch
 |---|---|---|
 | C-01 🤖 | Search all built files for the nickname (pattern `j[a]y`, case-insensitive) | None, including meta tags, JSON, `llms.txt` and the RSS feed. |
 | C-02 👀 | Compare every number on the page with spec.md §2 "Approved facts" | Every claim is listed there. |
-| C-03 🤖 | Search for `draft copy` badges | None on the page: Decisions, Working with me and Outside work were approved by Pulkit. Any new Claude-written section keeps its badge until he approves it. |
-| C-04 🤖 | Search for `your-handle`, `hello@pulkitsidhu.com` placeholder, `TODO` | Before launch: list them. At launch: none left. |
+| C-03 🤖 | Search for `draft copy` badges | Only Contact, until Pulkit approves it. Decisions, Working with me and Outside work are approved. Any new Claude-written section keeps its badge until he approves it. |
+| C-04 🤖 | Search for `your-handle`, `hello@pulkitsidhu.com` placeholder, `CONTACT_FORM_ID`, `TODO` | Before launch: list them. At launch: none left. |
 | C-05 👀 | Read Decisions and all posts | No confidential or internal Capital One details. |
 | C-06 🤖 | Count `<img` in the hero; search for a `#speaking` section | Exactly one: the headshot. No Speaking section (spec D11, D20). |
 
@@ -78,7 +78,7 @@ Legend: 🤖 = should be automated in CI (Playwright or shell). 👀 = manual ch
 | N-01 🤖 | Click each sidebar link | Scrolls to the right section; heading isn't hidden under the top bar. |
 | N-02 🤖 | Scroll through the page | The highlighted sidebar item matches the section in view. |
 | N-03 🤖 | Mobile | Sidebar hidden. |
-| N-04 🤖 | Click `llms.txt` | Loads the file (200). |
+| N-04 🤖 | Search the visible page for `llms.txt` | No visible link (D27). The `<head>` has a `<link rel="alternate" type="text/plain">` to `/llms.txt`, which returns 200. |
 
 ## 5. Code panels and Copy buttons
 
@@ -177,10 +177,14 @@ Use a test post on a branch. **For the LinkedIn steps, use a test LinkedIn app, 
 
 | ID | Steps | Expected |
 |---|---|---|
-| F-01 🤖 | Contact links | Email opens a mail app; LinkedIn and GitHub open. No résumé link (D23). |
+| F-01 🤖 | Contact links | LinkedIn opens. No GitHub link or email address (D28); no résumé link (D23). |
+| F-05 🤖 | Click **Contact me**; also run it from ⌘K | The form opens with Name focused. × and Esc close it. |
+| F-06 🤖 | Send it empty, then with only a name, then with email `a@b`, then with no message | Each shows its own message (spec §4.10) and focuses that field. |
+| F-07 🤖 | Make the send fail | "Your message was not sent…" and the typed text is still there. |
+| F-08 👀 | Send a real message | The form is replaced by the success message and **Back to site**, which closes the dialog. Reopening shows an empty form. The message arrives in Pulkit's inbox. |
 | F-02 🤖 | Footer year | Current year. |
 | F-03 🤖 | Footer deploy hash | Matches the latest commit on `main` (`git rev-parse --short HEAD`); the link opens that commit on GitHub. |
-| F-04 🤖 | Changelog | Newest version first; the top entry matches the latest release tag. |
+| F-04 🤖 | Changelog | Not on the page (D26). In `CHANGELOG.md`, newest version first; the top entry matches the latest release tag. |
 
 ## 13. ⌘K command menu
 
@@ -190,7 +194,7 @@ Use a test post on a branch. **For the LinkedIn steps, use a test LinkedIn app, 
 | K-02 🤖 | Type `dec` | Only "Decisions" shows. |
 | K-03 🤖 | ↓ ↓ Enter | Runs the highlighted command. |
 | K-04 🤖 | Type `zzz` | "No matches" message suggesting Ask Pulkit. |
-| K-05 🤖 | Run every command once | Each one does what its name says (jump, Ask, LinkedIn, Subscribe, Email, Copy, GitHub). |
+| K-05 🤖 | Run every command once | Each one does what its name says (jump, Ask, Contact me, LinkedIn, Subscribe, Copy). |
 | K-06 🤖 | Esc, click outside, press ⌘K again | Closes in all three cases. |
 
 ## 14. Ask Pulkit
@@ -243,4 +247,4 @@ Use a test post on a branch. **For the LinkedIn steps, use a test LinkedIn app, 
 1. All 🤖 tests pass in CI.
 2. 👀 tests for the sections you changed are done.
 3. spec.md §9 open items reviewed.
-4. Changelog entry added; tag the release: `git tag v1.0.0 && git push origin v1.0.0`.
+4. `CHANGELOG.md` entry added; tag the release: `git tag v1.0.0 && git push origin v1.0.0`.
