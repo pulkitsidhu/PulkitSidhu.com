@@ -178,7 +178,7 @@ footer{padding:2.5rem 3rem 4rem;color:var(--slate);font-size:.9rem;font-family:v
   .ep{padding:3rem 1.25rem}
   .hero{padding-top:3rem}
   .status span{display:none}
-  footer{padding:2rem 1.25rem 3rem}
+  footer{padding:2rem 1.25rem 5.5rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -247,6 +247,9 @@ details.adr[open] .chev{transform:rotate(90deg)}
 /* footer */
 footer{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
 footer a{color:var(--slate)}
+.foot-r{display:flex;flex-direction:column;align-items:flex-end;gap:.2rem;text-align:right;margin-left:auto}
+.foot-r .deploy{font-size:.68rem}
+footer{padding-bottom:5.5rem}  /* room for the floating buttons */
 
 /* dialogs: palette + ask */
 dialog.modal{border:1px solid var(--rule);border-radius:12px;padding:0;width:min(40rem,calc(100vw - 2rem));max-width:none;background:var(--card);color:var(--ink);box-shadow:0 24px 60px rgba(19,32,58,.25);margin-top:12vh}
@@ -644,8 +647,10 @@ a.btn{text-decoration:none}
 
     <footer>
       <span>© 2027. Hand-built by Pulkit Sidhu</span>
-      <span>deploy <a href="https://github.com/pulkitsidhu/PulkitSidhu.com/commits/main" id="sha">latest</a> on main</span>
-      <span id="theme-note" hidden></span>
+      <span class="foot-r">
+        <span id="theme-note" hidden></span>
+        <span class="deploy">deploy <a href="https://github.com/pulkitsidhu/PulkitSidhu.com/commits/main" id="sha">latest</a> on main</span>
+      </span>
     </footer>
   </main>
 </div>
