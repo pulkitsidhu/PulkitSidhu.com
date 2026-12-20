@@ -59,8 +59,9 @@ The site is an **API reference** (Stripe-docs style). Each section is an endpoin
 | LinkedIn | `#0A66C2` | LinkedIn button only |
 
 **Dark mode (D29).** Same tokens, different values, set on `<html data-theme="dark">`: `--paper #0B1120`, `--panel #1A2438`, `--ink #E6ECF5`, `--slate #9AA5BA`, `--rule #283550`, `--kesri #E3A33F`, `--kesri-ink #F2C27B`, `--get #4CC38A`, `--post #E7B566`. White surfaces (cards, buttons, dialogs, inputs) use `--card` (`#fff` light, `#121A2B` dark). Code panels, the terminal and the LinkedIn button keep their colours in both modes. Every text pair meets WCAG AA.
-- **Which mode shows:** the visitor's saved choice; otherwise their system setting, followed live. Chosen in a tiny script in `<head>` so the page never flashes the wrong colours. Without JavaScript the page is light and the switch is hidden.
-- **Where to switch:** a sun/moon button in the top bar of every page (home, posts, 404) and a ⌘K command. The choice is saved in `localStorage` (`theme`) and carries across pages.
+- **Which mode shows:** picked at random once per visit (a coin flip kept in `sessionStorage`, so home, posts and 404 match), for freshness. The system setting is ignored. If the visitor has clicked the switch, their choice (`localStorage.theme`) wins on every later visit. Chosen in a tiny script in `<head>` so the page never flashes the wrong colours. Without JavaScript the page is light and the switch and label are hidden.
+- **Where to switch:** a square sun/moon button floating at bottom left, right beside Ask Pulkit (D13) on the home page and alone on posts and the 404; also a ⌘K command.
+- **Label:** the footer says which mode was picked and why, in API style: `theme: "dark" // picked at random for this visit`, or `// your choice` after a click.
 
 ### Typography
 - **Schibsted Grotesk** for all prose and headings. Hero name: weight 900, tight letter-spacing.
@@ -78,7 +79,7 @@ Only two animated moments: the hero name scramble and the counter. Both respect 
 
 ### 4.1 Top bar (sticky)
 - Left: "Pulkit Sidhu" + `api v1` tag.
-- Right: **transaction counter**, **light/dark switch** (icon only, D29), **Search ⌘K** button, **Ask Pulkit** button.
+- Right: **transaction counter**, **Search ⌘K** button, **Ask Pulkit** button. (The light/dark switch floats beside Ask Pulkit at bottom left, not here: D29.)
 - No LinkedIn button here.
 - Mobile (≤820px): hide the `api v1` tag and the Ask Pulkit button (the floating button covers it). The counter shows `N txns`, then `N.NM txns` past a million.
 
@@ -276,7 +277,7 @@ The site ships section by section, in this order:
 | D26 | No changelog on the site; kept in `CHANGELOG.md` in the repo | Accepted |
 | D27 | `llms.txt` is published for AI tools but never linked visibly on the site | Accepted |
 | D28 | Contact is a form in a dialog (Formspree) plus LinkedIn; no GitHub link or public email address | Accepted |
-| D29 | Light/dark switch for visitors: light stays the default design, dark is an option that follows the system setting until the visitor picks. Not a reversal of D2, which rejected a dark-only redesign | Proposed (awaiting Pulkit's review) |
+| D29 | Light or dark picked at random once per visit for freshness; system setting ignored; a floating switch beside Ask Pulkit overrides it and is remembered; footer label says which and why. Not a reversal of D2, which rejected a dark-only redesign | Proposed (awaiting Pulkit's review) |
 
 ## 9. Open items before launch
 

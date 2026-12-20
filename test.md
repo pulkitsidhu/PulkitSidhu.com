@@ -41,7 +41,7 @@ Legend: 🤖 = should be automated in CI (Playwright or shell). 👀 = manual ch
 
 | ID | Steps | Expected |
 |---|---|---|
-| T-01 🤖 | Desktop: inspect the top bar | Brand + `api v1`, counter, light/dark switch, Search ⌘K, Ask Pulkit. **No LinkedIn button.** |
+| T-01 🤖 | Desktop: inspect the top bar | Brand + `api v1`, counter, Search ⌘K, Ask Pulkit. **No LinkedIn button.** |
 | T-02 🤖 | Read the counter at about 1s and 3s after load | Difference ≈ 69,000 (±10%). Rate ≈ 34,722/s. |
 | T-03 🤖 | Read the counter text | Ends with "transactions since you arrived" and shows the `est.` tag. |
 | T-04 👀 | Hover the counter | Note: "Estimated from 3B+ transactions a day across payment systems I've led. Not live data." |
@@ -49,10 +49,11 @@ Legend: 🤖 = should be automated in CI (Playwright or shell). 👀 = manual ch
 | T-06 👀 | Watch the number for 5s | Width doesn't jitter (tabular digits). |
 | T-07 🤖 | Emulate `prefers-reduced-motion: reduce` | Counter updates about once a second; the dot doesn't pulse. |
 | T-08 🤖 | Scroll down | Top bar stays pinned. |
-| T-09 🤖 | Fresh visit with the system set to dark, then to light | Page follows the system setting, without a flash of the wrong colours on load. |
-| T-10 🤖 | Click the light/dark switch, reload, then open a post and the 404 page | Mode flips; `aria-pressed` and the tooltip update; the choice survives the reload and carries to the other pages; the system setting no longer overrides it. |
-| T-11 👀 | Dark mode: scroll every section, open ⌘K, Ask Pulkit and Contact | All text readable (WCAG AA); no white boxes left; code panels, photos and the LinkedIn button look as in light mode. |
-| T-12 🤖 | Disable JavaScript | Page is light; the switch is hidden. |
+| T-09 🤖 | 20 fresh visits (new browser session each), some with the system set to dark | Both modes appear; the system setting makes no difference; footer reads `theme: "…" // picked at random for this visit`; no flash of the wrong colours on load. |
+| T-10 🤖 | In one visit: home → a post → 404 → home | Same mode on every page. |
+| T-11 🤖 | Click the floating light/dark switch, then open a new session | Mode flips; `aria-pressed`, tooltip and footer (`// your choice`) update; the new session keeps the choice. |
+| T-12 🤖 | Disable JavaScript | Page is light; no switch and no theme label. |
+| T-13 👀 | Dark mode: scroll every section, open ⌘K, Ask Pulkit and Contact | All text readable (WCAG AA); no white boxes left; code panels, photos and the LinkedIn button look as in light mode. |
 
 ## 3. Hero
 

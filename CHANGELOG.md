@@ -2,7 +2,7 @@
 
 What changed on pulkitsidhu.com, newest first. Kept in the repo, not shown on the site.
 
-- **v0.14.0** (2026-12-20): A light/dark switch in the top bar of every page, also in ⌘K. It follows your system setting until you pick one, and remembers your choice.
+- **v0.14.0** (2026-12-20): Each visit opens in light or dark mode at random; a floating switch beside Ask Pulkit lets you pick, and remembers it.
 - **v0.13.3 (2026-12-19): The text under the hero name stays still while the name detokenizes.
 - **v0.13.2** (2026-12-19): Six more photos in the Outside work stream.
 - **v0.13.1** (2026-12-19): Contact copy approved, so its draft label is gone. Removed the extra divider under LinkedIn.
