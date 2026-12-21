@@ -16,10 +16,13 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<script>/* pick the theme before first paint (spec D29): the visitor's saved choice, else this visit's coin flip */
-(()=>{const r=document.documentElement,ok=v=>v==='dark'||v==='light';let t,s='chosen';try{t=localStorage.getItem('theme')}catch{}
+<script>/* pick the theme before first paint (spec D29): the visitor's saved choice, else this visit's coin flip.
+   Picked again when Back/Forward restores the page from the browser's cache, so a choice made on another page shows. */
+(()=>{const r=document.documentElement,ok=v=>v==='dark'||v==='light';
+const pick=()=>{let t,s='chosen';try{t=localStorage.getItem('theme')}catch{}
 if(!ok(t)){s='random';try{t=sessionStorage.getItem('theme')}catch{}if(!ok(t)){t=Math.random()<.5?'dark':'light';try{sessionStorage.setItem('theme',t)}catch{}}}
-r.dataset.theme=t;r.dataset.themeSrc=s})()</script>
+r.dataset.theme=t;r.dataset.themeSrc=s};
+pick();addEventListener('pageshow',e=>{if(e.persisted)pick()})})()</script>
 <style>
 @font-face{font-family:"Schibsted Grotesk";src:url(/fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(/fonts/jetbrains-mono.woff2) format("woff2");font-weight:400 500;font-display:swap}
@@ -877,6 +880,7 @@ function toggleTheme(){
 applyTheme(root.dataset.theme==='dark'?'dark':'light');
 themeBtn.hidden=false; themeNote.hidden=false;
 themeBtn.addEventListener('click',toggleTheme);
+addEventListener('pageshow',e=>{ if(e.persisted) applyTheme(root.dataset.theme); });   // Back/Forward from the cache: the head script re-picked
 let sel=0, shown=CMDS;
 function render(){
   const q=pq.value.toLowerCase().trim();

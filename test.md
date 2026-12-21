@@ -51,7 +51,7 @@ Legend: 🤖 = should be automated in CI (Playwright or shell). 👀 = manual ch
 | T-08 🤖 | Scroll down | Top bar stays pinned. |
 | T-09 🤖 | 20 fresh visits (new browser session each), some with the system set to dark | Both modes appear; the system setting makes no difference; footer reads `theme: "…" // picked at random for this visit`; no flash of the wrong colours on load. |
 | T-10 🤖 | In one visit: home → a post → 404 → home | Same mode on every page. |
-| T-11 🤖 | Click the floating light/dark switch, then open a new session | Mode flips; `aria-pressed`, tooltip and footer (`// your choice`) update; the new session keeps the choice. |
+| T-11 🤖 | Click the floating light/dark switch on a post, press Back, then open a new session | Mode flips; `aria-pressed`, tooltip and footer (`// your choice`) update; the page Back returns to shows the choice too (even when restored from the browser's cache); the new session keeps the choice. |
 | T-12 🤖 | Disable JavaScript | Page is light; no switch and no theme label. |
 | T-13 👀 | Dark mode: scroll every section, open ⌘K, Ask Pulkit and Contact | All text readable (WCAG AA); no white boxes left; code panels, photos and the LinkedIn button look as in light mode. |
 
